@@ -1,0 +1,22 @@
+{
+    "node": "n8n-nodes-high-fidelity-docx.highFidelityDocx",
+    "nodeVersion": "1.0",
+    "codexVersion": "1.0",
+    "categories": ["Productivity", "Development", "AI"],
+    "subcategories": {
+        "AI": ["Root Nodes", "Tools"]
+    },
+    "alias": ["DOCX", "Word", "Markdown", "LaTeX", "OMML", "Mermaid", "OOXML", "Report", "Template"],
+    "resources": {
+        "credentialDocumentation": [
+            {
+                "url": "https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing"
+            }
+        ],
+        "primaryDocumentation": [
+            {
+                "url": "https://gman-hu.github.io/high-fidelity-docx-showcase/"
+            }
+        ]
+    }
+}

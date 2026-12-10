@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-high-fidelity-docx",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Compile LLM Markdown, native OMML LaTeX equations, auto-scaled wide tables, and Mermaid diagrams into governed corporate Microsoft Word (.docx) templates.",
     "keywords": [
         "n8n-community-node-package",

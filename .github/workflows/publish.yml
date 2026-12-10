@@ -23,7 +23,7 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
 
-      - name: Pin npm 11.21+ (supports OIDC & Staged Publishing without npm v12 script block)
+      - name: Pin npm 11.21+ (supports OIDC & Provenance without npm v12 script block)
         run: npm install -g "npm@^11.21.0"
 
       - name: Install dependencies
@@ -34,14 +34,7 @@ jobs:
           npm run lint
           npm run build
 
-      - name: Stage or publish to npm with cryptographic provenance
-        run: |
-          if [ -n "$NODE_AUTH_TOKEN" ]; then
-            npm stage publish --provenance --access public
-          else
-            rm -f "$NPM_CONFIG_USERCONFIG"
-            npm publish --provenance --access public
-          fi
+      - name: Publish to npm via OIDC with cryptographic provenance
+        run: npm publish --provenance --access public
         env:
           RELEASE_MODE: 'true'
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}

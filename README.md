@@ -46,6 +46,69 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ---
 
+## Usage Example
+
+Below is a quick end-to-end **Compile** call converting LLM Markdown, a multi-column table, and a LaTeX equation into a native Microsoft Word (`.docx`) binary file.
+
+### 1. Sample Markdown Input
+
+```markdown
+# Q4 AI Architecture Brief
+
+| Subsystem | P95 Latency | Verification |
+| :--- | :---: | :--- |
+| Rust PyO3 Lexer | 14 ms | Production |
+| Native OMML Math | < 1 ms | Editable Equation |
+
+$$H(X) = -\sum_{i=1}^{n} P(x_i) \log_2 P(x_i)$$
+```
+
+### 2. Node Settings (`High-Fidelity Document Compiler`)
+
+| Parameter | Value | Notes |
+| :--- | :--- | :--- |
+| **Credential to connect with** | `High-Fidelity Document Compiler API` | Default Base URL (`https://ast-document-engine-api.onrender.com`) + your `hf_sandbox_...` API Key (raw key without `Bearer `). |
+| **Operation** | `Compile` (`Compile Markdown`) | Calls `POST /v1/compile` to lower Markdown, LaTeX, tables, and Mermaid/SVG into OOXML. |
+| **Markdown Payload** | Paste the sample Markdown above (or `={{ $json.markdown_payload }}`) | Accepts raw LLM Markdown, inline/block LaTeX, wide tables, and fenced Mermaid blocks. |
+| **Template Source / Preset** | `executive_brief` (or `auto`) | Use a built-in domain preset or pass an upstream corporate `.docx` binary template. |
+| **Output Binary Property** | `data` | Name of the n8n binary property that receives the compiled `.docx` file. |
+
+### 3. Returned Output (JSON + Binary `.docx`)
+
+The node returns compilation metadata in `json` and attaches the hydrated `.docx` file directly to `binary.data` so downstream nodes (**Google Drive**, **Microsoft SharePoint**, **Slack**, **Gmail**, or **Read/Write Files from Disk**) can upload or send it immediately:
+
+```json
+[
+  {
+    "json": {
+      "filename": "Compiled_Document.docx",
+      "warnings": []
+    },
+    "binary": {
+      "data": {
+        "fileName": "Compiled_Document.docx",
+        "fileExtension": "docx",
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    }
+  }
+]
+```
+
+### 4. Example Workflows (`examples/`)
+
+Ready-to-import n8n workflow JSONs and screenshots are available in [`examples/`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/tree/main/examples):
+
+* **Setup & Testing Guide:** [`examples/README.md`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/README.md)
+* **Native Node Workflows (`examples/native/`):**
+  * [`01_monday_competitor_brief_native.json`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/native/01_monday_competitor_brief_native.json)
+  * [`02_client_intake_nda_risk_native.json`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/native/02_client_intake_nda_risk_native.json)
+  * [`03_financial_audit_mermaid_ledger_native.json`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/native/03_financial_audit_mermaid_ledger_native.json)
+* **HTTP Request Workflows (`examples/cloud/`):**
+  * [`01_monday_competitor_brief_docx.json`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/cloud/01_monday_competitor_brief_docx.json)
+  * [`02_client_intake_nda_risk_docx.json`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/cloud/02_client_intake_nda_risk_docx.json)
+  * [`03_financial_audit_mermaid_ledger_docx.json`](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/blob/main/examples/cloud/03_financial_audit_mermaid_ledger_docx.json)
+
 ## Compatibility
 
 * Tested with n8n `1.60.0+` and `2.x` (Node.js `20+` / `22+`).

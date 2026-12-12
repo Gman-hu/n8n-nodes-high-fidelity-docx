@@ -38,13 +38,18 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ---
 
-## Template Modes
+<!-- HFDCE-V2-CATALOG:START -->
+## Official n8n Workflow Templates & Enterprise Examples (v2)
 
-* **Corporate Template Binary (Default)**: Reads an incoming `.docx` binary property (e.g., `data` from a Google Drive or SharePoint download node) and injects compiled OOXML strictly above `<w:sectPr>`, preserving corporate headers, footers, margins, and watermarks.
-* **Domain Preset**: Synthesizes a domain-tuned template in sub-millisecond RAM (`Automatic Domain Selection`, `Executive Brief`, `Financial Executive Audit`, `Academic Journal`, `Technical Runbook`, or `Creative Production Bible`)—ideal when attaching this node directly as an **AI Agent Tool**.
-* **Default Fallback Template**: Generates a clean Word 2013+ (`compatibilityMode=15`) A4 document in RAM for rapid testing.
+Try our official template directly in the **n8n Workflow Catalog** or import any of the six production-verified `v2` JSON pipelines from [`./examples/`](./examples/README.md):
 
----
+- **Live on n8n.io:** [Generate weekly competitor briefs from RSS with Gemini, HFDCE, Drive and Gmail](https://n8n.io/workflows/24768)
+- **Template #1 (Strategy & Market Ops · `20` Nodes):** [Cloud JSON](./examples/cloud/01_monday_competitor_brief_docx.json) · [Native Node JSON](./examples/native/01_monday_competitor_brief_native.json) — Multi-RSS deduplication, Gemini AI Agent synthesis, 6-column threat matrix, Word OMML velocity equation, Mermaid diagram, Google Drive & Gmail delivery.
+- **Template #2 (Legal Ops & B2B Deal Desk · `31` Nodes):** [Cloud JSON](./examples/cloud/02_client_intake_nda_risk_docx.json) · [Native Node JSON](./examples/native/02_client_intake_nda_risk_native.json) — Hosted n8n Form, live DNS/DMARC OSINT probes, 0-100 actuarial risk scoring, 3-way Switch triage, 2-part Risk Dossier & Mutual NDA (`.docx`), Drive Vault, Gmail, Google Calendar GC SLA hold & live browser receipt.
+- **Template #3 (CFO Office, FinOps & SOX Audit · `39` Nodes):** [Cloud JSON](./examples/cloud/03_financial_audit_mermaid_ledger_docx.json) · [Native Node JSON](./examples/native/03_financial_audit_mermaid_ledger_native.json) — Dual ERP Webhook & 6-region close simulator, live central-bank FX rates, Benford leading-digit audit, Gemini Structured Output Parser, 9-column Auto-Landscape `.docx` with OMML math, Chart.js & Mermaid visuals, Scale S3/Base64 router & self-provisioning Master Google Sheet.
+
+See [`examples/README.md`](./examples/README.md) for architecture diagrams, verified n8n Cloud canvas screenshots, and 60-second Sandbox key setup.
+<!-- HFDCE-V2-CATALOG:END -->
 
 ## Usage Example
 

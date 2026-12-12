@@ -12,7 +12,7 @@ Production-tested multi-agent and enterprise automation pipelines powered by the
 | Template | Enterprise Vertical | Nodes (Cloud / Native) | Trigger & Live OSINT / Data Feed | AI Topology (`Google Gemini`) | HFDCE OOXML Moats Exercised | Destination Systems |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
 | **#1 Weekly Competitor Brief** ([Official n8n.io Page](https://n8n.io/workflows/24768)) | Product Strategy & Market Intelligence | `20` / `19` | Monday 6 AM `Schedule` + Multi-Feed `RSS/Atom` + 7-Day Static URL Deduplication | Autonomous `AI Agent` | `executive_brief` preset, 6-col threat matrix, editable `<m:oMath>` velocity equation, Mermaid positioning diagram | **Google Drive** + **Gmail** (+ Quiet-Week Heartbeat) |
-| **#2 Deal Desk NDA & Risk Triage** | Legal Ops, RevOps & Security Compliance | `31` / `30` | Hosted `n8n Form` + Zero-Key Google DNS-over-HTTPS (`MX` & `_dmarc` OSINT) | `Information Extractor` → `Basic LLM Chain` + 3-Way `Switch` | Optional `template_base64` letterhead write-back, Dublin Core `docProps/core.xml` tags, `<m:oMath>` super-cap math, 2-part Risk Dossier & Mutual NDA | **Google Drive** + **Gmail** + **Google Calendar** GC SLA Hold + Live Form Receipt |
+| **#2 Deal Desk NDA & Risk Triage** | Legal Ops, RevOps & Security Compliance | `49` / `48` | Hosted `n8n Form` + Zero-Key Google DNS-over-HTTPS (`MX` & `_dmarc` OSINT) | `Information Extractor` → `Basic LLM Chain` + 3-Way `Switch` | Optional `template_base64` letterhead write-back, Dublin Core `docProps/core.xml` tags, `<m:oMath>` super-cap math, 2-part Risk Dossier & Mutual NDA | **Google Drive** + **Gmail** + **Google Calendar** GC SLA Hold + Live Form Receipt |
 | **#3 Multi-Currency FinOps & SOX Audit** | CFO Office, FinOps, Treasury & SOX Audit | `39` / `36` | Dual `ERP Webhook` & 6-Region Close Simulator + Live Central Bank FX API + Benford Audit | `Basic LLM Chain` + `Structured Output Parser` | `financial_executive_audit` preset, **9-col Auto-Landscape `<w:sectPr>` island**, double-underlined totals, `<m:oMath>`, **Chart.js** bar chart & **Mermaid** treasury diagram, Scale S3/Base64 router | **Google Drive** + **Gmail** + Self-Provisioning Master **Google Sheet** + `Respond to Webhook` |
 
 ---
@@ -29,7 +29,7 @@ Production-tested multi-agent and enterprise automation pipelines powered by the
 
 ## 2. Autonomous B2B Deal Desk NDA & Counterparty DNS OSINT Pipeline
 
-- **Workflow JSONs:** [Cloud Edition (`31` nodes)](./cloud/02_client_intake_nda_risk_docx.json) · [Native Node Edition (`30` nodes)](./native/02_client_intake_nda_risk_native.json)
+- **Workflow JSONs:** [Cloud Edition (`49` nodes)](./cloud/02_client_intake_nda_risk_docx.json) · [Native Node Edition (`48` nodes)](./native/02_client_intake_nda_risk_native.json)
 - **Highlights:** Captures 7 counterparty deal parameters via an interactive n8n Form, probes live `dns.google/resolve` `MX` and `_dmarc` records to detect dead or spoofing-vulnerable domains, computes a deterministic `0-100` actuarial risk score and USD liability super-cap, routes across `Rejected` / `Fast-Track` / `GC Escalation`, compiles a 2-part Actuarial Risk Dossier & Execution-Ready Mutual NDA (`.docx`), books a 30-minute General Counsel SLA hold on Google Calendar for regulated deals (`GDPR` / `HIPAA` / `SOC2`), and renders a live docket receipt in the requester's browser.
 
 ![Template 02 Verified n8n Canvas](./screenshots/02_nda_intake_canvas.png)

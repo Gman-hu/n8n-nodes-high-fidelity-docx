@@ -152,6 +152,7 @@ export class HighFidelityDocx implements INodeType {
                     },
                 ],
                 default: 'binary',
+                required: true,
                 description: 'How the target Microsoft Word (.docx) container template is supplied',
             },
             {
@@ -208,6 +209,7 @@ export class HighFidelityDocx implements INodeType {
                     },
                 ],
                 default: 'auto',
+                required: true,
                 description: 'Built-in corporate layout preset synthesized in sub-millisecond RAM',
             },
             {

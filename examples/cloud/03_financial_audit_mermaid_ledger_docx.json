@@ -1,46 +1,46 @@
 {
-  "name": "Automate multi-currency FinOps & SOX 404 audits with Gemini AI Agent, HFDCE DOCX, Sheets & Gmail",
+  "name": "Automate multi-currency FinOps & SOX 404 audits with GitHub GitOps, Gemini AI Agent, HFDCE DOCX & Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## Required Before Running\nOpen **Configure FinOps Audit Policy** and replace `finops-audit@example.com` in `cfo_audit_email` with your real inbox. Leave `sandbox_safe_routing` set to `true` during testing so restatement alerts route safely to your inbox.",
-        "width": 560,
-        "height": 170,
+        "content": "## Required Before Running\nOpen **Configure FinOps & GitOps Policy** and set `github_owner`, `github_repo`, and `finops_slack_channel_id` (replacing `C0123456789`). Run #1 automatically seeds the 6-region trial-balance CSV into your GitHub repository.",
+        "width": 580,
+        "height": 180,
         "color": 3
       },
-      "id": "c3030003-0001-4000-8000-000000000101",
-      "name": "Critical Setup - Update CFO Audit Email",
+      "id": "c4040003-0001-4000-8000-000000000001",
+      "name": "Critical Setup - Configure GitHub & Slack",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
-        -160
+        -680,
+        -180
       ]
     },
     {
       "parameters": {
-        "content": "### How it works\nThis workflow automates multi-currency period-close consolidation and SOX Section 404 attestation for CFO offices, FinOps controllers, and audit teams. Triggered via a production ERP `POST /finops-period-close` webhook or a 1-click 6-region simulator (`USD`, `EUR`, `GBP`, `SGD`, `KES`, `JPY`), it normalizes balances with live central-bank FX rates, computes Cloud FinOps Rule-of-40 margins, screens Benford leading-digit anomalies, and auto-provisions a persistent Master **Google Sheet**. A tool-calling **Google Gemini AI Agent** inspects prior close rows and trailing 30-day FX volatility before the **High-Fidelity Document Compilation Engine (HFDCE)** compiles a 9-column Auto-Landscape Microsoft Word (`.docx`) packet (editable OMML equations, Chart.js bars, and Mermaid treasury diagram) archived in **Google Drive**. Clean closes auto-dispatch, while material variances (`>= 8%`) pause on interactive **Gmail** CFO Section 404 sign-off before updating final ledger state.\n\n### Setup\n1. Mint a free Sandbox API key (100 docs/month, no credit card) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing and connect **HTTP Header Auth** (`Name`: `Authorization`, `Value`: `Bearer <YOUR_API_KEY>`) on **Compile Landscape Audit DOCX via HFDCE**.\n2. Connect **Google Gemini**, **Google Drive OAuth2** (3 nodes), **Google Sheets OAuth2** (7 nodes, including **Lookup Historical Period-Close Ledger** under the AI Agent), and **Gmail OAuth2** (4 nodes).\n3. Replace `finops-audit@example.com` in **Configure FinOps Audit Policy** (`cfo_audit_email`) with your real inbox.\n\n### Customization\nSet `materiality_threshold_pct` to `30` to test clean auto-attestation, set `reporting_currency` to `EUR` to verify the HTTP 422 schema guard, or disable `sandbox_safe_routing` in production.",
-        "width": 560,
-        "height": 1680
+        "content": "### How it works\nZero-Google-Workspace GitOps pipeline automating multi-currency period-close consolidation and SOX Section 404 attestation. Triggered via **Manual**, **Interactive Form**, or **ERP Webhook**, it fetches live **ECB FX rates** and **US Treasury** sovereign benchmarks, loads a 6-region trial-balance CSV from **GitHub** (auto-seeding Run #1), translates items to USD, classifies breaches with a **3-way Switch**, rolls up GAAP totals via **Summarize** and **Aggregate**, runs Benford chi-square screening, and opens a **GitHub Issue** docket. A **Gemini AI Agent** inspects prior GitHub SOX issues and 30-day FX volatility before **HFDCE** compiles a 9-column Auto-Landscape `.docx` vaulted in GitHub. Clean closes auto-dispatch via **Slack**, while breaches pause on interactive **Slack** CFO sign-off before closing or flagging the issue.\n\n### Setup\n1. Mint a free Sandbox key (100 docs/month) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing and connect **HFDCE HTTP Header Auth** (`Authorization: Bearer <YOUR_API_KEY>` on **Compile Landscape Audit DOCX via HFDCE**).\n2. Connect **Google Gemini**, **GitHub OAuth2**, and **Slack OAuth2**.\n3. Set `github_owner`, `github_repo`, and `finops_slack_channel_id` (`C0123456789`) inside **Configure FinOps & GitOps Policy**.\n\n### Customization\nSet `materiality_threshold_pct` to `30` to test clean auto-attestation, or `reporting_currency` to `EUR` to trigger the HTTP 422 guard.",
+        "width": 580,
+        "height": 1780
       },
-      "id": "c3030003-0001-4000-8000-000000000102",
+      "id": "c4040003-0001-4000-8000-000000000002",
       "name": "Workflow Overview & Setup Guide",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
+        -680,
         40
       ]
     },
     {
       "parameters": {
-        "content": "## 1. Dual Triggers, Live FX & Benford Math\nIngests ERP period-close webhooks or a 1-click 6-region sub-ledger, fetches live central-bank FX fixings, consolidates GAAP/IFRS USD margins, screens Benford anomalies, and blocks malformed schemas.",
-        "width": 1600,
-        "height": 760,
+        "content": "## 1. Multi-Trigger, Self-Seeding GitHub CSV & Macro APIs\nManual, Form, and ERP Webhook triggers fetch live ECB FX and US Treasury benchmarks, then read or auto-seed the 6-region trial-balance CSV in GitHub.",
+        "width": 2660,
+        "height": 840,
         "color": 7
       },
-      "id": "c3030003-0001-4000-8000-000000000103",
-      "name": "Section 1 - Dual Triggers, Live FX & Benford Audit",
+      "id": "c4040003-0001-4000-8000-000000000003",
+      "name": "Section 1 - Multi-Trigger, Self-Seeding GitHub CSV & Macro APIs",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -50,75 +50,103 @@
     },
     {
       "parameters": {
-        "content": "## 2. Self-Provisioning Master SOX Sheet\nSearches Google Drive (`trashed = false`) for the Master FinOps SOX Audit Register, auto-creates `Sheet1` on first run, and logs `AUDIT_IN_PROGRESS` upstream of AI Agent lookups.",
-        "width": 2640,
-        "height": 760,
+        "content": "## 2. Multi-Item FX Translation, 3-Way Switch & SOX Issue\nTranslates all 6 subsidiaries to USD, classifies variance tiers via Switch, rolls up GAAP totals via Summarize and Aggregate, scores Benford chi-square, and opens a GitHub Issue.",
+        "width": 2440,
+        "height": 840,
         "color": 7
       },
-      "id": "c3030003-0001-4000-8000-000000000104",
-      "name": "Section 2 - Self-Provisioning Master SOX Sheet",
+      "id": "c4040003-0001-4000-8000-000000000004",
+      "name": "Section 2 - Multi-Item FX Translation, 3-Way Switch & SOX Issue",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1600,
+        2660,
         40
       ]
     },
     {
       "parameters": {
-        "content": "## 3. FinOps AI Agent & Auto-Landscape DOCX\nA tool-calling Gemini AI Agent inspects historical Sheet closes and 30-day FX volatility before HFDCE compiles a 9-column Auto-Landscape Word (.docx) archived in Google Drive.",
-        "width": 1920,
-        "height": 880,
+        "content": "## 3. FinOps AI Agent, HFDCE Landscape DOCX & Git Vault\nGemini AI Agent queries prior GitHub SOX issues and 30-day ECB FX volatility, compiles an Auto-Landscape .docx via HFDCE, and commits it to GitHub.",
+        "width": 2440,
+        "height": 900,
         "color": 7
       },
-      "id": "c3030003-0001-4000-8000-000000000105",
-      "name": "Section 3 - FinOps AI Agent & Auto-Landscape DOCX",
+      "id": "c4040003-0001-4000-8000-000000000005",
+      "name": "Section 3 - FinOps AI Agent, HFDCE Landscape DOCX & Git Vault",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         -40,
-        840
+        920
       ]
     },
     {
       "parameters": {
-        "content": "## 4. CFO Section 404 HITL & Ledger Closure\nRoutes material variances (`>= 8%`) or Benford flags through interactive Gmail CFO sign-off (`Attest` / `Hold for Restatement`) and updates final SOX state in Google Sheets.",
-        "width": 2320,
-        "height": 880,
+        "content": "## 4. Slack CFO Section 404 HITL & Issue Closure\nClean closes auto-dispatch via Slack and close the GitHub Issue. Material breaches or Benford flags pause for interactive Slack CFO attestation first.",
+        "width": 2660,
+        "height": 900,
         "color": 7
       },
-      "id": "c3030003-0001-4000-8000-000000000106",
-      "name": "Section 4 - CFO Section 404 HITL & Ledger Closure",
+      "id": "c4040003-0001-4000-8000-000000000006",
+      "name": "Section 4 - Slack CFO Section 404 HITL & Issue Closure",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1920,
-        840
+        2440,
+        920
       ]
     },
     {
       "parameters": {},
-      "id": "c3030003-0001-4000-8000-000000000001",
+      "id": "c4040003-0001-4000-8000-000000000007",
       "name": "Manual Period-Close Test Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        20,
-        220
+        40,
+        200
       ]
     },
     {
       "parameters": {
-        "jsCode": "return [\n  {\n    json: {\n      execution_source: 'manual_simulator',\n      close_period: 'Q4 2026 Global Period Close',\n      subsidiaries: [\n        { entity_code: 'NA-US-01', region: 'North America Enterprise Core', currency: 'USD', local_revenue: 1485000, local_cogs: 242000, local_cloud_compute: 196000, local_opex: 564000, usd_budget_ebitda: 465000 },\n        { entity_code: 'EMEA-DE-02', region: 'DACH & Continental Europe', currency: 'EUR', local_revenue: 815000, local_cogs: 138000, local_cloud_compute: 112000, local_opex: 334000, usd_budget_ebitda: 245000 },\n        { entity_code: 'UKI-GB-03', region: 'UK & Ireland FinOps Hub', currency: 'GBP', local_revenue: 518000, local_cogs: 89500, local_cloud_compute: 68400, local_opex: 229000, usd_budget_ebitda: 215000 },\n        { entity_code: 'APAC-SG-04', region: 'ASEAN & Singapore Hub', currency: 'SGD', local_revenue: 965000, local_cogs: 164000, local_cloud_compute: 121000, local_opex: 389000, usd_budget_ebitda: 204000 },\n        { entity_code: 'EAH-KE-05', region: 'East Africa Cloud Hub', currency: 'KES', local_revenue: 49850000, local_cogs: 7920000, local_cloud_compute: 6850000, local_opex: 19400000, usd_budget_ebitda: 108000 },\n        { entity_code: 'JPN-JP-06', region: 'Japan Enterprise FinOps', currency: 'JPY', local_revenue: 78400000, local_cogs: 12900000, local_cloud_compute: 11400000, local_opex: 31800000, usd_budget_ebitda: 162000 }\n      ]\n    }\n  }\n];"
+        "formTitle": "FinOps & SOX 404 Period-Close Intake",
+        "formDescription": "Trigger a multi-currency GitOps consolidation, Benford audit, Auto-Landscape Word (.docx) compilation, and Slack CFO attestation.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Close Period",
+              "fieldType": "text",
+              "placeholder": "Q4 2026",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Materiality Threshold (%)",
+              "fieldType": "number",
+              "placeholder": "8",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Reporting Currency",
+              "fieldType": "text",
+              "placeholder": "USD",
+              "requiredField": false
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false
+        }
       },
-      "id": "c3030003-0001-4000-8000-000000000002",
-      "name": "Load Sample 6-Region Sub-Ledger",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "c4040003-0001-4000-8000-000000000008",
+      "name": "Interactive FinOps Close Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
       "position": [
-        240,
-        220
-      ]
+        40,
+        400
+      ],
+      "webhookId": "c4040003-0001-4000-8000-000000000091"
     },
     {
       "parameters": {
@@ -127,85 +155,96 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000003",
+      "id": "c4040003-0001-4000-8000-000000000009",
       "name": "Receive ERP Period-Close Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "webhookId": "c3030003-7777-4000-8000-finopsclose03",
       "position": [
-        20,
-        460
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const raw = $input.first().json ?? {};\nconst body = (raw.body && typeof raw.body === 'object') ? raw.body : raw;\nreturn [\n  {\n    json: {\n      execution_source: 'erp_webhook',\n      close_period: String(body.close_period ?? 'Q4 2026 (ERP Webhook Close)').trim(),\n      subsidiaries: Array.isArray(body.subsidiaries) ? body.subsidiaries : []\n    }\n  }\n];"
-      },
-      "id": "c3030003-0001-4000-8000-000000000004",
-      "name": "Normalize ERP Webhook Payload",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        240,
-        460
-      ]
+        40,
+        600
+      ],
+      "webhookId": "c4040003-0001-4000-8000-000000000092"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "fin-1",
-              "name": "cfo_audit_email",
-              "value": "finops-audit@example.com",
+              "id": "pol-1",
+              "name": "github_owner",
+              "value": "your-github-username",
               "type": "string"
             },
             {
-              "id": "fin-2",
-              "name": "controller_escalation_email",
-              "value": "finops-controller@example.com",
+              "id": "pol-2",
+              "name": "github_repo",
+              "value": "finops-sox-404-vault",
               "type": "string"
             },
             {
-              "id": "fin-3",
+              "id": "pol-3",
+              "name": "trial_balance_csv_path",
+              "value": "trial-balances/2026-Q4-subsidiaries.csv",
+              "type": "string"
+            },
+            {
+              "id": "pol-4",
+              "name": "finops_slack_channel_id",
+              "value": "C0123456789",
+              "type": "string"
+            },
+            {
+              "id": "pol-5",
               "name": "sandbox_safe_routing",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "fin-4",
-              "name": "master_ledger_name",
-              "value": "HFDCE FinOps SOX Master Audit Register",
+              "id": "pol-6",
+              "name": "execution_source",
+              "value": "={{ $json.body && typeof $json.body === 'object' ? 'erp_webhook' : (Object.prototype.hasOwnProperty.call($json, 'Close Period') || Object.prototype.hasOwnProperty.call($json, 'Reporting Currency') ? 'finops_form' : 'manual_trigger') }}",
               "type": "string"
             },
             {
-              "id": "fin-5",
-              "name": "audit_register_tab_name",
-              "value": "Sheet1",
+              "id": "pol-7",
+              "name": "close_period",
+              "value": "={{ String($json.body?.close_period ?? $json['Close Period'] ?? '').trim() || 'Q4 2026' }}",
               "type": "string"
             },
             {
-              "id": "fin-6",
+              "id": "pol-8",
               "name": "reporting_currency",
-              "value": "USD",
+              "value": "={{ String($json.body?.reporting_currency ?? $json['Reporting Currency'] ?? '').trim().toUpperCase() || 'USD' }}",
               "type": "string"
             },
             {
-              "id": "fin-7",
+              "id": "pol-9",
               "name": "materiality_threshold_pct",
-              "value": 8,
+              "value": "={{ Number($json.body?.materiality_threshold_pct ?? $json['Materiality Threshold (%)']) > 0 ? Number($json.body?.materiality_threshold_pct ?? $json['Materiality Threshold (%)']) : 8 }}",
               "type": "number"
             },
             {
-              "id": "fin-8",
+              "id": "pol-10",
               "name": "yoy_revenue_growth_pct",
               "value": 26.4,
               "type": "number"
             },
             {
-              "id": "fin-9",
+              "id": "pol-11",
               "name": "template_preset",
               "value": "financial_executive_audit",
+              "type": "string"
+            },
+            {
+              "id": "pol-12",
+              "name": "close_id",
+              "value": "={{ 'CLOSE-2026-' + String(Math.floor(1000 + ($now.toMillis() % 9000))) }}",
+              "type": "string"
+            },
+            {
+              "id": "pol-13",
+              "name": "seed_csv_text",
+              "value": "entity_code,region,currency,local_revenue,local_cogs,local_cloud_compute,local_opex,usd_budget_ebitda\nNA-US-01,North America Enterprise Core,USD,1485000,242000,196000,564000,475000\nEMEA-DE-02,DACH & Continental Europe,EUR,815000,138000,112000,334000,262000\nUKI-GB-03,UK & Ireland FinOps Hub,GBP,518000,89500,68400,229000,218000\nAPAC-SG-04,ASEAN & Singapore Hub,SGD,965000,164000,121000,389000,224000\nEAH-KE-05,East Africa Cloud Hub,KES,49850000,7920000,6850000,19400000,115000\nJPN-JP-06,Japan Enterprise FinOps,JPY,78400000,12900000,11400000,31800000,174000",
               "type": "string"
             }
           ]
@@ -213,13 +252,13 @@
         "includeOtherFields": true,
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000005",
-      "name": "Configure FinOps Audit Policy",
+      "id": "c4040003-0001-4000-8000-000000000010",
+      "name": "Configure FinOps & GitOps Policy",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        470,
-        340
+        300,
+        400
       ]
     },
     {
@@ -230,27 +269,599 @@
           "timeout": 10000
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000006",
-      "name": "Fetch Live Central Bank FX Rates",
+      "id": "c4040003-0001-4000-8000-000000000011",
+      "name": "Fetch Live ECB Central-Bank FX Rates",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "onError": "continueRegularOutput",
       "position": [
-        700,
-        340
+        540,
+        400
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=5",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000012",
+      "name": "Fetch US Treasury Sovereign Rate Benchmark",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        400
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
+        },
+        "filePath": "={{ $('Configure FinOps & GitOps Policy').first().json.trial_balance_csv_path }}",
+        "asBinaryProperty": true,
+        "binaryPropertyName": "data",
+        "additionalParameters": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000013",
+      "name": "Get Subsidiary Trial-Balance CSV from GitHub",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [
+        1020,
+        400
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-csv-exists",
+              "leftValue": "={{ Boolean($binary && $binary.data) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000014",
+      "name": "Does Trial-Balance CSV Exist in GitHub?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1260,
+        400
       ]
     },
     {
       "parameters": {
-        "jsCode": "const policy = $('Configure FinOps Audit Policy').first().json ?? {};\nconst fxPayload = $input.first().json ?? {};\n\nconst execSource = String(policy.execution_source ?? 'manual_simulator');\nconst closePeriod = String(policy.close_period ?? 'Q4 2026 Global Period Close').trim();\nconst reportingCurrency = String(policy.reporting_currency ?? 'USD').trim().toUpperCase();\nconst cfoEmail = String(policy.cfo_audit_email ?? '').trim();\nconst rawControllerEmail = String(policy.controller_escalation_email ?? '').trim();\nconst sandboxSafe = Boolean(policy.sandbox_safe_routing ?? true);\nconst controllerEmail = (sandboxSafe || !rawControllerEmail || rawControllerEmail.endsWith('@example.com')) ? cfoEmail : rawControllerEmail;\nconst masterLedgerName = String(policy.master_ledger_name ?? 'HFDCE FinOps SOX Master Audit Register').trim();\nconst auditTabName = String(policy.audit_register_tab_name ?? 'Sheet1').trim();\nconst matThreshold = Math.max(0.5, Number(policy.materiality_threshold_pct ?? 8));\nconst yoyGrowth = Number(policy.yoy_revenue_growth_pct ?? 26.4);\nconst templatePreset = String(policy.template_preset ?? 'financial_executive_audit').trim();\nconst subsidiaries = Array.isArray(policy.subsidiaries) ? policy.subsidiaries : [];\n\nif (reportingCurrency !== 'USD') {\n  return [{ json: { ledger_valid: false, execution_source: execSource, validation_error: 'Trial-Balance Guard (HTTP 422): Group SOX reporting_currency must be USD for GAAP/IFRS consolidation; received ' + reportingCurrency + '.' } }];\n}\nif (!cfoEmail || !cfoEmail.includes('@')) {\n  return [{ json: { ledger_valid: false, execution_source: execSource, validation_error: 'Trial-Balance Guard (HTTP 422): Valid cfo_audit_email is required in Configure FinOps Audit Policy.' } }];\n}\nif (subsidiaries.length === 0) {\n  return [{ json: { ledger_valid: false, execution_source: execSource, validation_error: 'Trial-Balance Guard (HTTP 422): Empty subsidiaries sub-ledger array in period-close payload.' } }];\n}\n\nconst fallbackRates = { USD: 1.0, EUR: 0.924, GBP: 0.789, SGD: 1.348, KES: 129.50, JPY: 154.20, CAD: 1.392, AUD: 1.534, CHF: 0.885 };\nconst liveRates = (fxPayload && typeof fxPayload.rates === 'object' && fxPayload.rates !== null) ? fxPayload.rates : null;\nconst mergedRates = { ...fallbackRates };\nif (liveRates) {\n  for (const [ccy, val] of Object.entries(liveRates)) {\n    const num = Number(val);\n    if (Number.isFinite(num) && num > 0) mergedRates[String(ccy).toUpperCase()] = num;\n  }\n}\nmergedRates.USD = 1.0;\n\nconst rawFxDate = (fxPayload && typeof fxPayload.date === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(fxPayload.date))\n  ? fxPayload.date\n  : new Date().toISOString().slice(0, 10);\nconst fixingMs = Date.parse(rawFxDate + 'T00:00:00Z');\nconst start30dDate = new Date((Number.isNaN(fixingMs) ? Date.now() : fixingMs) - 30 * 86400000).toISOString().slice(0, 10);\nconst fxSourceMode = liveRates ? 'LIVE_ECB_FRANKFURTER_PLUS_EM_FIXING' : 'OFFLINE_INSTITUTIONAL_FALLBACK';\n\nconst round2 = (n) => Math.round(n * 100) / 100;\nconst fmtUsd = (n) => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');\nconst fmtPct = (n) => (n >= 0 ? '+' : '') + n.toFixed(1) + '%';\n\nlet totRevUsd = 0;\nlet totCogsUsd = 0;\nlet totCloudUsd = 0;\nlet totOpexUsd = 0;\nlet totActualEbitdaUsd = 0;\nlet totBudgetEbitdaUsd = 0;\nconst flaggedEntities = [];\nconst benfordSamples = [];\nconst entityLabels = [];\nconst chartActuals = [];\nconst chartBudgets = [];\n\nconst tblHeader = '| Entity | Region | CCY (FX) | Revenue ($USD) | Cloud AI ($USD) | OpEx + COGS ($USD) | Actual EBITDA ($USD) | Budget EBITDA ($USD) | Variance (%) |';\nconst tblAlign = '| :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |';\nconst tblLines = [tblHeader, tblAlign];\n\nfor (const sub of subsidiaries) {\n  const code = String(sub.entity_code ?? '').trim();\n  const region = String(sub.region ?? 'Global Subsidiary').trim();\n  const ccy = String(sub.currency ?? '').trim().toUpperCase();\n  const fx = mergedRates[ccy];\n  const lRev = Number(sub.local_revenue);\n  const lCogs = Number(sub.local_cogs);\n  const lCloud = Number(sub.local_cloud_compute);\n  const lOpex = Number(sub.local_opex);\n  const bEbitdaUsd = Number(sub.usd_budget_ebitda);\n\n  if (!code || !fx || ![lRev, lCogs, lCloud, lOpex, bEbitdaUsd].every(Number.isFinite) || lRev <= 0) {\n    return [{ json: { ledger_valid: false, execution_source: execSource, validation_error: 'Trial-Balance Guard (HTTP 422): Invalid currency or non-finite balance on entity ' + (code || 'UNKNOWN') + ' (' + ccy + ').' } }];\n  }\n\n  const lEbitda = lRev - lCogs - lCloud - lOpex;\n  const uRev = lRev / fx;\n  const uCogs = lCogs / fx;\n  const uCloud = lCloud / fx;\n  const uOpex = lOpex / fx;\n  const uEbitda = lEbitda / fx;\n  const uVar = uEbitda - bEbitdaUsd;\n  const varPct = bEbitdaUsd !== 0 ? (uVar / Math.abs(bEbitdaUsd)) * 100 : 0;\n\n  totRevUsd += uRev;\n  totCogsUsd += uCogs;\n  totCloudUsd += uCloud;\n  totOpexUsd += uOpex;\n  totActualEbitdaUsd += uEbitda;\n  totBudgetEbitdaUsd += bEbitdaUsd;\n\n  if (Math.abs(varPct) >= matThreshold) {\n    flaggedEntities.push(code + ' (' + fmtPct(varPct) + ')');\n  }\n\n  for (const v of [lRev, lCogs, lCloud, lOpex, Math.abs(lEbitda), bEbitdaUsd]) {\n    if (v > 0) benfordSamples.push(v);\n  }\n\n  entityLabels.push(code);\n  chartActuals.push(Math.round(uEbitda));\n  chartBudgets.push(Math.round(bEbitdaUsd));\n\n  const fxDisp = ccy + ' (' + (fx >= 10 ? fx.toFixed(1) : fx.toFixed(3)) + ')';\n  tblLines.push('| ' + code + ' | ' + region + ' | ' + fxDisp + ' | ' + fmtUsd(uRev) + ' | ' + fmtUsd(uCloud) + ' | ' + fmtUsd(uCogs + uOpex) + ' | ' + fmtUsd(uEbitda) + ' | ' + fmtUsd(bEbitdaUsd) + ' | ' + fmtPct(varPct) + ' |');\n}\n\nconst totVarUsd = totActualEbitdaUsd - totBudgetEbitdaUsd;\nconst totVarPct = totBudgetEbitdaUsd !== 0 ? (totVarUsd / Math.abs(totBudgetEbitdaUsd)) * 100 : 0;\nconst consMarginPct = totRevUsd > 0 ? (totActualEbitdaUsd / totRevUsd) * 100 : 0;\nconst cloudSharePct = totRevUsd > 0 ? (totCloudUsd / totRevUsd) * 100 : 0;\nconst ruleOf40 = round2(yoyGrowth + consMarginPct);\n\ntblLines.push('| **TOTAL CONSOLIDATED** | **' + subsidiaries.length + ' Global Subsidiaries** | **USD (1.000)** | **' + fmtUsd(totRevUsd) + '** | **' + fmtUsd(totCloudUsd) + '** | **' + fmtUsd(totCogsUsd + totOpexUsd) + '** | **' + fmtUsd(totActualEbitdaUsd) + '** | **' + fmtUsd(totBudgetEbitdaUsd) + '** | **' + fmtPct(totVarPct) + '** |');\n\nconst digitCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };\nlet validDigits = 0;\nfor (const sample of benfordSamples) {\n  const cleaned = String(Math.abs(sample)).replace(/^0+\\.?0*/, '');\n  const d = Number(cleaned[0]);\n  if (d >= 1 && d <= 9) {\n    digitCounts[d] += 1;\n    validDigits += 1;\n  }\n}\nlet madSum = 0;\nlet highDigitShare = 0;\nfor (let d = 1; d <= 9; d++) {\n  const obs = validDigits > 0 ? digitCounts[d] / validDigits : 0;\n  const exp = Math.log10(1 + 1 / d);\n  madSum += Math.abs(obs - exp);\n  if (d >= 7) highDigitShare += obs;\n}\nconst benfordMad = round2((madSum / 9) * 1000) / 1000;\nconst benfordAnomaly = benfordMad >= 0.14 || highDigitShare >= 0.42;\nconst benfordStatus = (benfordAnomaly ? 'ANOMALY_WATCH' : 'CONFORMING') + ' (MAD ' + benfordMad.toFixed(3) + ')';\n\nconst matBreached = flaggedEntities.length > 0;\nconst requiresCfoHitl = matBreached || benfordAnomaly;\nconst closeId = 'CLOSE-' + rawFxDate.slice(0, 4) + '-' + String(Date.now()).slice(-5);\nconst periodSlug = closePeriod.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');\n\nconst chartSpec = {\n  type: 'bar',\n  data: {\n    labels: entityLabels,\n    datasets: [\n      { label: 'Actual EBITDA ($USD)', data: chartActuals, backgroundColor: '#0f172a' },\n      { label: 'Budget EBITDA ($USD)', data: chartBudgets, backgroundColor: '#10b981' }\n    ]\n  },\n  options: {\n    plugins: { title: { display: true, text: closePeriod + ' - Regional Actual vs. Budget EBITDA ($USD)' } }\n  }\n};\n\nreturn [\n  {\n    json: {\n      ledger_valid: true,\n      validation_error: '',\n      execution_source: execSource,\n      close_id: closeId,\n      close_period: closePeriod,\n      period_slug: periodSlug,\n      fx_fixing_date: rawFxDate,\n      fx_30d_start_date: start30dDate,\n      fx_source_mode: fxSourceMode,\n      cfo_audit_email: cfoEmail,\n      controller_alert_email: controllerEmail,\n      sandbox_safe_routing: sandboxSafe,\n      master_ledger_name: masterLedgerName,\n      audit_register_tab_name: auditTabName,\n      template_preset: templatePreset,\n      consolidated_revenue_usd: round2(totRevUsd),\n      consolidated_cogs_usd: round2(totCogsUsd),\n      consolidated_cloud_usd: round2(totCloudUsd),\n      consolidated_opex_usd: round2(totOpexUsd),\n      consolidated_ebitda_usd: round2(totActualEbitdaUsd),\n      budget_ebitda_usd: round2(totBudgetEbitdaUsd),\n      variance_usd: round2(totVarUsd),\n      budget_variance_pct: round2(totVarPct),\n      ebitda_margin_pct: round2(consMarginPct),\n      cloud_compute_share_pct: round2(cloudSharePct),\n      yoy_revenue_growth_pct: round2(yoyGrowth),\n      rule_of_40_score: ruleOf40,\n      benford_mad: benfordMad,\n      benford_anomaly_detected: benfordAnomaly,\n      benford_status: benfordStatus,\n      materiality_threshold_pct: matThreshold,\n      material_variance_breached: matBreached,\n      requires_cfo_hitl: requiresCfoHitl,\n      flagged_entities_summary: matBreached ? flaggedEntities.join(', ') : 'None (all entities within threshold)',\n      precomputed_9col_ledger_md: tblLines.join('\\n'),\n      precomputed_chart_json: JSON.stringify(chartSpec, null, 2)\n    }\n  }\n];"
+        "assignments": {
+          "assignments": [
+            {
+              "id": "seed-1",
+              "name": "seed_csv_text",
+              "value": "={{ $('Configure FinOps & GitOps Policy').first().json.seed_csv_text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000007",
-      "name": "Consolidate FX Ledger & Run Benford Audit",
+      "id": "c4040003-0001-4000-8000-000000000015",
+      "name": "Stage Seed CSV for GitHub Commit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1460,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "seed_csv_text",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "2026-Q4-subsidiaries.csv",
+          "encoding": "utf8"
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000016",
+      "name": "Build Seed Trial-Balance CSV Binary",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1660,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "create",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
+        },
+        "filePath": "={{ $('Configure FinOps & GitOps Policy').first().json.trial_balance_csv_path }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "commitMessage": "chore(finops): auto-seed 6-region Q4 trial balance CSV",
+        "additionalParameters": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000017",
+      "name": "Commit Seed CSV to GitHub Repo",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [
+        1860,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "seed-2",
+              "name": "seed_csv_text",
+              "value": "={{ $('Configure FinOps & GitOps Policy').first().json.seed_csv_text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000018",
+      "name": "Stage Seed CSV for Parsing",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2060,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "seed_csv_text",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "2026-Q4-subsidiaries.csv",
+          "encoding": "utf8"
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000019",
+      "name": "Re-Emit Seed CSV Binary for Parsing",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2260,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "headerRow": true
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000020",
+      "name": "Parse 6-Region Subsidiary CSV",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        2460,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "tx-1",
+              "name": "entity_code",
+              "value": "={{ String($json.entity_code ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "tx-2",
+              "name": "region",
+              "value": "={{ String($json.region ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "tx-3",
+              "name": "currency",
+              "value": "={{ String($json.currency ?? '').trim().toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "tx-4",
+              "name": "local_revenue",
+              "value": "={{ Number($json.local_revenue) }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-5",
+              "name": "local_cogs",
+              "value": "={{ Number($json.local_cogs) }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-6",
+              "name": "local_cloud_compute",
+              "value": "={{ Number($json.local_cloud_compute) }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-7",
+              "name": "local_opex",
+              "value": "={{ Number($json.local_opex) }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-8",
+              "name": "fx_rate",
+              "value": "={{ (String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-9",
+              "name": "usd_revenue",
+              "value": "={{ Math.round((Number($json.local_revenue) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-10",
+              "name": "usd_cogs",
+              "value": "={{ Math.round((Number($json.local_cogs) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-11",
+              "name": "usd_cloud_compute",
+              "value": "={{ Math.round((Number($json.local_cloud_compute) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-12",
+              "name": "usd_opex",
+              "value": "={{ Math.round((Number($json.local_opex) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-13",
+              "name": "usd_actual_ebitda",
+              "value": "={{ Math.round(((Number($json.local_revenue) - Number($json.local_cogs) - Number($json.local_cloud_compute) - Number($json.local_opex)) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-14",
+              "name": "usd_budget_ebitda",
+              "value": "={{ Math.round(Number($json.usd_budget_ebitda) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-15",
+              "name": "entity_variance_usd",
+              "value": "={{ Math.round((((Number($json.local_revenue) - Number($json.local_cogs) - Number($json.local_cloud_compute) - Number($json.local_opex)) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) - Number($json.usd_budget_ebitda)) * 100) / 100 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-16",
+              "name": "entity_variance_pct",
+              "value": "={{ Number($json.usd_budget_ebitda) !== 0 ? Math.round(((((Number($json.local_revenue) - Number($json.local_cogs) - Number($json.local_cloud_compute) - Number($json.local_opex)) / ((String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) || 1)) - Number($json.usd_budget_ebitda)) / Math.abs(Number($json.usd_budget_ebitda))) * 1000) / 10 : 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-17",
+              "name": "entity_margin_pct",
+              "value": "={{ Number($json.local_revenue) > 0 ? Math.round(((Number($json.local_revenue) - Number($json.local_cogs) - Number($json.local_cloud_compute) - Number($json.local_opex)) / Number($json.local_revenue)) * 1000) / 10 : 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "tx-18",
+              "name": "currency_valid",
+              "value": "={{ String($('Configure FinOps & GitOps Policy').first().json.reporting_currency ?? '').trim().toUpperCase() === 'USD' && (String($json.currency ?? '').trim().toUpperCase() === 'USD' ? 1 : (Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) > 0 ? Number(($('Fetch Live ECB Central-Bank FX Rates').first().json.rates ?? {})[String($json.currency ?? '').trim().toUpperCase()]) : (({ USD: 1, EUR: 0.92, GBP: 0.79, SGD: 1.34, KES: 129.5, JPY: 154.2 })[String($json.currency ?? '').trim().toUpperCase()] ?? 0))) > 0 }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000021",
+      "name": "Translate 6 Subsidiaries to USD & Margins",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2740,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "Material Breach",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-breach",
+                    "leftValue": "={{ Math.abs(Number($json.entity_variance_pct)) }}",
+                    "rightValue": "={{ Number($('Configure FinOps & GitOps Policy').first().json.materiality_threshold_pct) }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "Controller Watchlist",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-watch",
+                    "leftValue": "={{ Math.abs(Number($json.entity_variance_pct)) }}",
+                    "rightValue": 4,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Within Tolerance"
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000022",
+      "name": "Classify Subsidiary Variance Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2980,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "flg-1",
+              "name": "variance_tier",
+              "value": "MATERIAL_BREACH",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000023",
+      "name": "Stamp Material Breach Flag",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "flg-2",
+              "name": "variance_tier",
+              "value": "WATCHLIST",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000024",
+      "name": "Stamp Watchlist Flag",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3220,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "flg-3",
+              "name": "variance_tier",
+              "value": "ON_BUDGET",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000025",
+      "name": "Stamp Clean Tolerance Flag",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3220,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      },
+      "id": "c4040003-0001-4000-8000-000000000026",
+      "name": "Recombine Classified Subsidiaries",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3460,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "usd_revenue"
+            },
+            {
+              "aggregation": "sum",
+              "field": "usd_cogs"
+            },
+            {
+              "aggregation": "sum",
+              "field": "usd_cloud_compute"
+            },
+            {
+              "aggregation": "sum",
+              "field": "usd_opex"
+            },
+            {
+              "aggregation": "sum",
+              "field": "usd_actual_ebitda"
+            },
+            {
+              "aggregation": "sum",
+              "field": "usd_budget_ebitda"
+            },
+            {
+              "aggregation": "count",
+              "field": "entity_code"
+            }
+          ]
+        },
+        "fieldsToSplitBy": "",
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000027",
+      "name": "Roll Up Consolidated GAAP Totals",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1,
+      "position": [
+        3700,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "subsidiaries",
+        "include": "allFields",
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000028",
+      "name": "Aggregate Classified Subsidiaries",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3700,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "c4040003-0001-4000-8000-000000000029",
+      "name": "Combine Consolidated Rollup & Entities",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3940,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const policy = $('Configure FinOps & GitOps Policy').first().json ?? {};\nconst fx = $('Fetch Live ECB Central-Bank FX Rates').first().json ?? {};\nconst tr = $('Fetch US Treasury Sovereign Rate Benchmark').first().json ?? {};\nconst row = $input.first().json ?? {};\nconst subs = Array.isArray(row.subsidiaries) ? row.subsidiaries : [];\nconst rc = String(policy.reporting_currency ?? 'USD').trim().toUpperCase();\nconst cfo = String(policy.finops_slack_channel_id ?? '').trim();\nconst thr = Math.max(0.5, Number(policy.materiality_threshold_pct ?? 8));\nconst yoy = Number(policy.yoy_revenue_growth_pct ?? 26.4);\nconst bad = rc !== 'USD' ? `reporting_currency must be USD; got ${rc}`\n  : !/^(?:[CGD][A-Z0-9]{6,}|#[A-Za-z0-9_-]{2,})$/i.test(cfo) ? 'Valid finops_slack_channel_id (e.g. C0123456789) is required'\n  : subs.length === 0 ? 'Empty subsidiaries CSV sub-ledger'\n  : subs.some((s) => !s.currency_valid || !Number.isFinite(Number(s.usd_actual_ebitda))) ? 'Unsupported FX currency or balance in CSV' : '';\nconst r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;\nconst usd = (n) => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');\nconst pct = (n) => (n >= 0 ? '+' : '') + Number(n).toFixed(1) + '%';\nconst totRev = r2(row.sum_usd_revenue), totCogs = r2(row.sum_usd_cogs), totCloud = r2(row.sum_usd_cloud_compute);\nconst totOpex = r2(row.sum_usd_opex), totAct = r2(row.sum_usd_actual_ebitda), totBud = r2(row.sum_usd_budget_ebitda);\nconst totVar = r2(totAct - totBud), varPct = totBud ? r2((totVar / Math.abs(totBud)) * 100) : 0;\nconst margin = totRev > 0 ? r2((totAct / totRev) * 100) : 0, rule40 = r2(yoy + margin);\nconst tRow = (Array.isArray(tr.data) ? tr.data : []).find((d) => /Treasury Notes|Treasury Bills/i.test(String(d.security_desc ?? ''))) ?? (tr.data?.[0] ?? {});\nconst tRate = r2(tRow.avg_interest_rate_amt || 4.1), tLabel = String(tRow.security_desc ?? 'US Treasury Benchmark (Fallback)');\nconst hurdleSpread = r2(margin - tRate);\nconst nums = subs.flatMap((s) => [s.local_revenue, s.local_cogs, s.local_cloud_compute, s.local_opex]).map(Number).filter((v) => v > 0);\nconst cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];\nnums.forEach((v) => { const d = Number(String(Math.abs(v)).replace(/^0+\\.?0*/, '')[0]); if (d >= 1 && d <= 9) cnt[d]++; });\nlet chi2 = 0, tvd = 0;\nfor (let d = 1; d <= 9; d++) {\n  const ep = Math.log10(1 + 1 / d), en = (nums.length || 1) * ep, op = cnt[d] / (nums.length || 1);\n  chi2 += ((cnt[d] - en) ** 2) / en; tvd += 0.5 * Math.abs(op - ep);\n}\nconst benfordChi2 = r2(chi2), benfordTvd = Math.round(tvd * 1000) / 1000;\nconst benfordAnom = benfordChi2 >= 15.51 || benfordTvd >= 0.35;\nconst breached = subs.filter((s) => s.variance_tier === 'MATERIAL_BREACH');\nconst watchlist = subs.filter((s) => s.variance_tier === 'WATCHLIST');\nconst fxDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(String(fx.date ?? '')) ? fx.date : new Date().toISOString().slice(0, 10);\nconst fx30 = new Date(Date.parse(fxDate + 'T00:00:00Z') - 30 * 86400000).toISOString().slice(0, 10);\nconst mdRows = subs.map((s) => `| ${s.entity_code} | ${s.region} | ${s.currency} (${s.fx_rate >= 10 ? s.fx_rate.toFixed(1) : s.fx_rate.toFixed(3)}) | ${usd(s.usd_revenue)} | ${usd(s.usd_cloud_compute)} | ${usd(s.usd_cogs + s.usd_opex)} | ${usd(s.usd_actual_ebitda)} | ${usd(s.usd_budget_ebitda)} | ${pct(s.entity_variance_pct)} |`);\nconst md = ['| Entity | Region | CCY (FX) | Revenue ($USD) | Cloud AI ($USD) | OpEx + COGS ($USD) | Actual EBITDA ($USD) | Budget EBITDA ($USD) | Variance (%) |', '| :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |', ...mdRows, `| **TOTAL CONSOLIDATED** | **${subs.length} Subsidiaries** | **USD (1.000)** | **${usd(totRev)}** | **${usd(totCloud)}** | **${usd(totCogs + totOpex)}** | **${usd(totAct)}** | **${usd(totBud)}** | **${pct(varPct)}** |`].join('\\n');\nconst chart = { type: 'bar', data: { labels: subs.map((s) => s.entity_code), datasets: [{ label: 'Actual EBITDA ($USD)', data: subs.map((s) => Math.round(s.usd_actual_ebitda)), backgroundColor: '#0f172a' }, { label: 'Budget EBITDA ($USD)', data: subs.map((s) => Math.round(s.usd_budget_ebitda)), backgroundColor: '#10b981' }] }, options: { plugins: { title: { display: true, text: `${policy.close_period ?? 'Q4 2026'} — Regional Actual vs. Budget EBITDA ($USD)` } } } };\nreturn [{ json: { ledger_valid: !bad, validation_error: bad ? `Trial-Balance Guard (HTTP 422): ${bad}.` : '', execution_source: String(policy.execution_source ?? 'manual_trigger'), close_id: String(policy.close_id ?? 'CLOSE-2026-0001'), close_period: String(policy.close_period ?? 'Q4 2026'), fx_fixing_date: fxDate, fx_30d_start: fx30, fx_source_mode: fx.rates ? 'LIVE_ECB_FRANKFURTER' : 'OFFLINE_FALLBACK', treasury_benchmark_label: tLabel, treasury_benchmark_rate_pct: tRate, treasury_hurdle_spread_pct: hurdleSpread, entity_count: Number(row.count_entity_code ?? subs.length), consolidated_revenue_usd: totRev, consolidated_cogs_usd: totCogs, consolidated_cloud_usd: totCloud, consolidated_opex_usd: totOpex, consolidated_ebitda_usd: totAct, budget_ebitda_usd: totBud, variance_usd: totVar, budget_variance_pct: varPct, ebitda_margin_pct: margin, cloud_compute_share_pct: totRev > 0 ? r2((totCloud / totRev) * 100) : 0, yoy_revenue_growth_pct: yoy, rule_of_40_score: rule40, benford_chi2: benfordChi2, benford_tvd: benfordTvd, benford_anomaly: benfordAnom, benford_status: `${benfordAnom ? 'ANOMALY_WATCH' : 'CONFORMING'} (chi2=${benfordChi2}, TVD=${benfordTvd})`, materiality_threshold_pct: thr, material_variance_breached: breached.length > 0, watchlist_count: watchlist.length, flagged_entities_summary: breached.length ? breached.map((s) => `${s.entity_code} (${pct(s.entity_variance_pct)})`).join(', ') : 'None (all entities within threshold)', precomputed_9col_ledger_md: md, precomputed_chart_json: JSON.stringify(chart, null, 2) } }];"
+      },
+      "id": "c4040003-0001-4000-8000-000000000030",
+      "name": "Score Benford Chi-Square & Assemble Visual Specs",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        930,
-        340
+        4180,
+        400
       ]
     },
     {
@@ -277,12 +888,41 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000008",
-      "name": "Check Trial-Balance & FX Schema Integrity",
+      "id": "c4040003-0001-4000-8000-000000000031",
+      "name": "Check Trial-Balance & Currency Guard",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1160,
+        4420,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "issue",
+        "operation": "create",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
+        },
+        "title": "={{ '[SOX-404] ' + $json.close_id + ' — ' + $json.close_period + ' (AUDIT_IN_PROGRESS)' }}",
+        "body": "={{ '### SOX Section 404 Period-Close Audit Docket\\n- **Close ID:** `' + $json.close_id + '`\\n- **Period:** ' + $json.close_period + '\\n- **FX Source / Date:** `' + $json.fx_source_mode + '` (' + $json.fx_fixing_date + ')\\n- **US Treasury Benchmark:** ' + $json.treasury_benchmark_label + ' (' + $json.treasury_benchmark_rate_pct + '%, Hurdle Spread: ' + $json.treasury_hurdle_spread_pct + '%)\\n- **Consolidated Revenue ($USD):** $' + $json.consolidated_revenue_usd + '\\n- **Consolidated Actual EBITDA ($USD):** $' + $json.consolidated_ebitda_usd + ' (Budget: $' + $json.budget_ebitda_usd + ', Variance: ' + $json.budget_variance_pct + '%)\\n- **Rule of 40 Score:** ' + $json.rule_of_40_score + '\\n- **Benford Screening:** `' + $json.benford_status + '`\\n- **Flagged Entities:** ' + $json.flagged_entities_summary + '\\n- **State:** `AUDIT_IN_PROGRESS`' }}",
+        "labels": [],
+        "assignees": []
+      },
+      "id": "c4040003-0001-4000-8000-000000000032",
+      "name": "Open SOX 404 Period-Close Issue in GitHub",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [
+        4680,
         280
       ]
     },
@@ -297,7 +937,7 @@
           },
           "conditions": [
             {
-              "id": "cond-err-webhook",
+              "id": "cond-invalid-wh",
               "leftValue": "={{ String($json.execution_source) }}",
               "rightValue": "erp_webhook",
               "operator": {
@@ -310,13 +950,13 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000009",
-      "name": "Check If Invalid Run Is Webhook",
+      "id": "c4040003-0001-4000-8000-000000000033",
+      "name": "Is Invalid Run Webhook?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1160,
-        520
+        4680,
+        580
       ]
     },
     {
@@ -327,188 +967,44 @@
           "responseCode": 422
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000010",
-      "name": "Return HTTP 422 Ledger Error",
+      "id": "c4040003-0001-4000-8000-000000000034",
+      "name": "Return HTTP 422 Guard Error",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1380,
-        450
+        4920,
+        500
       ]
     },
     {
       "parameters": {
         "errorMessage": "={{ $json.validation_error }}"
       },
-      "id": "c3030003-0001-4000-8000-000000000011",
-      "name": "Halt on Ledger or FX Mismatch",
+      "id": "c4040003-0001-4000-8000-000000000035",
+      "name": "Halt on Reporting Currency Mismatch",
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1380,
-        620
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "fileFolder",
-        "searchMethod": "query",
-        "queryString": "={{ \"name = '\" + $('Consolidate FX Ledger & Run Benford Audit').first().json.master_ledger_name.replace(/'/g, \"\\\\'\") + \"' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false\" }}",
-        "returnAll": true,
-        "filter": {},
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000012",
-      "name": "Find Master Audit Ledger in Drive",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "alwaysOutputData": true,
-      "position": [
-        1700,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const fin = $('Consolidate FX Ledger & Run Benford Audit').first().json;\nconst candidates = $input.all();\nconst existing = candidates.find((item) => {\n  const j = item.json ?? {};\n  const validId = typeof j.id === 'string' && j.id.trim().length > 5;\n  const exactName = String(j.name ?? '').trim() === fin.master_ledger_name;\n  const isSheet = !j.mimeType ? true : String(j.mimeType) === 'application/vnd.google-apps.spreadsheet';\n  return validId && exactName && isSheet;\n});\n\nreturn [\n  {\n    json: {\n      ledger_exists: Boolean(existing),\n      spreadsheet_id: existing ? String(existing.json.id).trim() : '',\n      master_ledger_name: fin.master_ledger_name,\n      audit_register_tab_name: fin.audit_register_tab_name\n    }\n  }\n];"
-      },
-      "id": "c3030003-0001-4000-8000-000000000013",
-      "name": "Resolve Existing Master Ledger",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2060,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "cond-sheet-exists",
-              "leftValue": "={{ Boolean($json.ledger_exists) }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "equals"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000014",
-      "name": "Check If Master Ledger Exists",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        2420,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "spreadsheet",
-        "title": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.master_ledger_name }}",
-        "sheetsUi": {
-          "sheetValues": [
-            {
-              "title": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.audit_register_tab_name }}"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000015",
-      "name": "Create Master Audit Ledger",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        2780,
-        500
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const j = $input.first().json ?? {};\nconst activeId = String(j.spreadsheetId ?? j.spreadsheet_id ?? '').trim();\nif (!activeId) {\n  throw new Error('Failed to resolve or auto-provision Master SOX Google Sheet ID.');\n}\nreturn [{ json: { active_spreadsheet_id: activeId } }];"
-      },
-      "id": "c3030003-0001-4000-8000-000000000016",
-      "name": "Resolve Active Spreadsheet ID",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        3140,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "const fin = $('Consolidate FX Ledger & Run Benford Audit').first().json;\nreturn [\n  {\n    json: {\n      close_id: fin.close_id,\n      close_period: fin.close_period,\n      fx_fixing_date: fin.fx_fixing_date,\n      consolidated_revenue_usd: fin.consolidated_revenue_usd,\n      consolidated_ebitda_usd: fin.consolidated_ebitda_usd,\n      ebitda_margin_pct: fin.ebitda_margin_pct,\n      budget_variance_pct: fin.budget_variance_pct,\n      rule_of_40_score: fin.rule_of_40_score,\n      benford_status: fin.benford_status,\n      sox_audit_opinion: 'EVALUATION_IN_PROGRESS',\n      top_variance_driver: fin.flagged_entities_summary,\n      sox_attestation_state: 'AUDIT_IN_PROGRESS',\n      cfo_decision_timestamp_utc: 'PENDING',\n      docx_vault_url: 'COMPILING_DOCX'\n    }\n  }\n];"
-      },
-      "id": "c3030003-0001-4000-8000-000000000017",
-      "name": "Format Initial Audit Ledger Row",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        3500,
-        300
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "sheet",
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id }}"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.audit_register_tab_name }}"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [],
-          "schema": []
-        },
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000018",
-      "name": "Log Initial Close in Master Ledger",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        3860,
-        300
+        4920,
+        680
       ]
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "={{ 'Investigate historical close trends and 30-day FX volatility using BOTH attached tools, then draft the complete 6-part CFO & SOX Section 404 Executive Audit Packet:\\n' + 'Master SOX Audit Register Spreadsheet ID: ' + $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id + '\\n' + 'Trailing 30-Day FX Window: start_date=' + $('Consolidate FX Ledger & Run Benford Audit').first().json.fx_30d_start_date + ' | end_date=' + $('Consolidate FX Ledger & Run Benford Audit').first().json.fx_fixing_date + '\\n' + 'Close ID: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + ' | Close Period: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + '\\n' + 'FX Source Mode: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.fx_source_mode + ' (Fixing Date: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.fx_fixing_date + ')\\n' + 'Consolidated Revenue ($USD): $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_revenue_usd + ' | Consolidated Actual EBITDA ($USD): $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd + ' | Budget EBITDA ($USD): $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.budget_ebitda_usd + '\\n' + 'Consolidated Budget Variance: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.budget_variance_pct + '% ($' + $('Consolidate FX Ledger & Run Benford Audit').first().json.variance_usd + ') | EBITDA Margin: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.ebitda_margin_pct + '% | Cloud AI Compute Share: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.cloud_compute_share_pct + '%\\n' + 'YoY Revenue Growth: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.yoy_revenue_growth_pct + '% | Rule of 40 Score: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.rule_of_40_score + '\\n' + 'Benford Leading-Digit Screening: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.benford_status + '\\n' + 'Materiality Threshold: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.materiality_threshold_pct + '% | Flagged Entities: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary + '\\n\\n' + 'PRECOMPUTED 9-COLUMN CONSOLIDATED LEDGER TABLE (EMBED VERBATIM):\\n' + $('Consolidate FX Ledger & Run Benford Audit').first().json.precomputed_9col_ledger_md + '\\n\\n' + 'PRECOMPUTED CHART.JS SPECIFICATION (EMBED IN chartjs FENCE):\\n' + $('Consolidate FX Ledger & Run Benford Audit').first().json.precomputed_chart_json }}",
+        "text": "={{ 'Investigate prior GitHub SOX audit issues and trailing 30-day ECB FX volatility using BOTH attached tools, then draft the complete SOX Section 404 Executive Audit Packet:\\n' + 'GitHub SOX Issue #' + $('Open SOX 404 Period-Close Issue in GitHub').first().json.number + ' (' + $('Open SOX 404 Period-Close Issue in GitHub').first().json.html_url + ')\\n' + 'Close ID: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + ' | Close Period: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period + '\\n' + 'Trailing 30-Day FX Window: start_date=' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.fx_30d_start + ' | end_date=' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.fx_fixing_date + ' | Mode: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.fx_source_mode + '\\n' + 'US Treasury Benchmark: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.treasury_benchmark_label + ' (' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.treasury_benchmark_rate_pct + '%, Hurdle Spread: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.treasury_hurdle_spread_pct + '%)\\n' + 'Consolidated Revenue ($USD): $' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.consolidated_revenue_usd + ' | Actual EBITDA ($USD): $' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.consolidated_ebitda_usd + ' | Budget EBITDA ($USD): $' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.budget_ebitda_usd + '\\n' + 'Variance: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.budget_variance_pct + '% ($' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.variance_usd + ') | EBITDA Margin: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.ebitda_margin_pct + '% | Cloud AI Share: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.cloud_compute_share_pct + '%\\n' + 'YoY Growth: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.yoy_revenue_growth_pct + '% | Rule of 40: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.rule_of_40_score + '\\n' + 'Benford Screening: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.benford_status + '\\n' + 'Materiality Threshold: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.materiality_threshold_pct + '% | Flagged Entities: ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.flagged_entities_summary + '\\n\\n' + 'PRECOMPUTED 9-COLUMN CONSOLIDATED TRIAL BALANCE TABLE (EMBED VERBATIM):\\n' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.precomputed_9col_ledger_md + '\\n\\n' + 'PRECOMPUTED CHART.JS SPECIFICATION (EMBED IN chart FENCE):\\n' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.precomputed_chart_json }}",
         "options": {
-          "systemMessage": "You are Group Chief Financial Officer and Principal SOX Section 404 FinOps Auditor producing a board-grade Microsoft Word (.docx) Period-Close Executive Audit Packet compiled by the High-Fidelity Document Compilation Engine (HFDCE).\n\nMANDATORY TOOL INVESTIGATION BEFORE DRAFTING:\n1. Call `Lookup Historical Period-Close Ledger` passing the exact `Master SOX Audit Register Spreadsheet ID` from the prompt to inspect prior period-close rows in `Sheet1` for EBITDA margin drift, recurring regional variances, or prior restatement holds.\n2. Call `Probe Trailing 30-Day FX Volatility` passing `start_date` and `end_date` from the prompt to evaluate 30-day EUR, GBP, SGD, and JPY central-bank FX translation movement against USD.\n\nOUTPUT FORMAT RULES:\nReturn ONLY clean Markdown (no outer ```markdown wrapper fence) adhering strictly to this 6-part structure:\n1. Primary Title & Executive SOX Control Summary: Start with `# Consolidated FinOps & SOX Section 404 Executive Audit — <Close Period>`, a metadata blockquote (`> **Close ID:** ...`), 3 board takeaways, a historical ledger comparison subsection grounded in the Google Sheets tool output, and a 30-day FX translation attribution subsection grounded in the FX volatility tool output.\n2. 9-Column Consolidated Multi-Currency Sub-Ledger: Embed the EXACT 9-column Markdown table supplied in the prompt verbatim (including the bold `**TOTAL CONSOLIDATED**` summary row) so HFDCE triggers its 15,398-twip Auto-Landscape `<w:sectPr>` section island and double-underlined accounting totals.\n3. Cloud FinOps & Rule-of-40 Margin Model: Provide concise analytical commentary and one standalone display LaTeX equation enclosed in `$$ ... $$` defining the FX-translated Rule-of-40 Composite Index:\n$$\\text{R40}_{c} = g_{\\text{YoY}} + 100 \\cdot \\left(\\frac{\\sum_{i=1}^{N} \\frac{R_i - C_i - A_i - O_i}{\\phi_i}}{\\sum_{i=1}^{N} \\frac{R_i}{\\phi_i}}\\right)$$\n4. Regional Actual vs. Budget EBITDA Visual Variance Chart: Include a ````chartjs` code block containing the exact JSON specification supplied in the prompt.\n5. Multi-Currency Treasury Cash-Pooling & SOX Control Topology: Include one valid ````mermaid` flowchart (`flowchart LR` using simple alphanumeric node IDs such as `A[Regional Ledgers] --> B[FX Fixing Engine]` with no raw parentheses or quotes inside node labels) illustrating subsidiary FX sweeps into the USD Treasury Vault and the SOX Section 404 CFO materiality gate.\n6. SOX Section 404 Control Verdict, Benford Forensic Screening & CFO Attestation Block: State the explicit SOX control opinion (`UNQUALIFIED_CLEAN`, `QUALIFIED_VARIANCE_WATCH`, or `ADVERSE_ANOMALY_HOLD`), interpret the Benford leading-digit MAD score, list concrete controller remediation actions for any flagged entities, and close with a formal CFO Section 404 signature block.",
+          "systemMessage": "You are Group Chief Financial Officer and Principal SOX Section 404 FinOps Auditor drafting a board-grade Microsoft Word (.docx) Period-Close Executive Audit Packet compiled by the High-Fidelity Document Compilation Engine (HFDCE).\n\nMANDATORY TOOL INVESTIGATION BEFORE DRAFTING:\n1. Call `Lookup Prior SOX Audit Issues in GitHub` to review recent open and closed SOX-404 issues for recurring regional variances or prior restatement holds.\n2. Call `Probe Trailing 30-Day ECB FX Volatility` with `start_date` and `end_date` from the prompt to attribute EUR, GBP, SGD, and JPY translation volatility against USD.\n\nOUTPUT FORMAT RULES:\nReturn ONLY pure unescaped Markdown (no outer ```markdown wrapper fence) containing these 6 sections:\n1. Executive SOX 404 Attestation Summary: Start with `# Consolidated FinOps & SOX Section 404 Audit — <Close Period>`, a metadata blockquote (`> **Close ID:** ...`), 3 board takeaways, prior GitHub SOX docket comparison, and 30-day ECB FX attribution.\n2. Verbatim 9-Column Auto-Landscape Consolidated Trial Balance Table: Embed the exact 9-column Markdown table from the prompt verbatim (including bold `**TOTAL CONSOLIDATED**` row) so HFDCE triggers an Auto-Landscape section island.\n3. Rule-of-40 & US Treasury WACC Spread Model: Provide concise analysis and one standalone display LaTeX equation enclosed in `$$ ... $$`:\n$$\\text{R40}_{\\text{spread}} = g_{\\text{YoY}} + 100 \\cdot \\left(\\frac{\\sum_{i=1}^{N} \\frac{R_i - C_i - A_i - O_i}{\\phi_i}}{\\sum_{i=1}^{N} \\frac{R_i}{\\phi_i}}\\right) - r_{\\text{UST}}$$\n4. Regional Actual vs. Budget EBITDA Variance Chart: Include a ```chart fenced block containing the exact JSON specification supplied in the prompt.\n5. Multi-Currency Cash-Pooling & SOX Control Topology: Include one valid ```mermaid fenced flowchart (`flowchart LR` using simple alphanumeric node IDs such as `A[Regional Ledgers] --> B[ECB FX Fixing]` with zero raw parentheses or quotes inside node labels) illustrating subsidiary FX sweeps into the USD Treasury Vault and the Slack CFO Section 404 gate.\n6. SOX Section 404 Control Verdict, Benford Chi-Square Interpretation & CFO Signature Block: State the explicit opinion (`UNQUALIFIED_CLEAN`, `QUALIFIED_VARIANCE_WATCH`, or `ADVERSE_ANOMALY_HOLD`), interpret chi-square and TVD metrics, list controller remediation actions, and close with a formal CFO signature block.",
           "maxIterations": 6
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000019",
-      "name": "FinOps & SOX Audit Counsel AI Agent",
+      "id": "c4040003-0001-4000-8000-000000000036",
+      "name": "FinOps & SOX 404 Audit AI Agent",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        60,
-        1040
+        100,
+        1140
       ]
     },
     {
@@ -518,54 +1014,63 @@
           "temperature": 0.15
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000020",
+      "id": "c4040003-0001-4000-8000-000000000037",
       "name": "Google Gemini Chat Model",
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
       "position": [
-        40,
-        1420
+        60,
+        1520
       ]
     },
     {
       "parameters": {
+        "authentication": "oAuth2",
         "descriptionType": "manual",
-        "toolDescription": "Reads historical period-close rows from the Master FinOps SOX Audit Register Google Sheet to compare prior consolidated EBITDA margins, recurring regional budget variances, and past Benford anomaly or restatement records.",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $fromAI('documentId', 'Exact Master SOX Audit Register Spreadsheet ID from the prompt', 'string') }}"
-        },
-        "sheetName": {
+        "toolDescription": "Reads the 5 most recent SOX-404 period-close issues (open and closed) from the GitHub audit repository to detect recurring regional variances, prior restatement holds, and control trends.",
+        "resource": "repository",
+        "operation": "getIssues",
+        "owner": {
           "__rl": true,
           "mode": "name",
-          "value": "Sheet1"
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
         },
-        "options": {}
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
+        },
+        "returnAll": false,
+        "limit": 5,
+        "getRepositoryIssuesFilters": {
+          "state": "all",
+          "sort": "created",
+          "direction": "desc"
+        }
       },
-      "id": "c3030003-0001-4000-8000-000000000021",
-      "name": "Lookup Historical Period-Close Ledger",
-      "type": "n8n-nodes-base.googleSheetsTool",
-      "typeVersion": 4.5,
+      "id": "c4040003-0001-4000-8000-000000000038",
+      "name": "Lookup Prior SOX Audit Issues in GitHub",
+      "type": "n8n-nodes-base.githubTool",
+      "typeVersion": 1.1,
       "position": [
-        240,
-        1420
+        280,
+        1520
       ]
     },
     {
       "parameters": {
-        "toolDescription": "Queries the zero-key Frankfurter Central Bank FX API across a trailing 30-day date window (start_date to end_date) for EUR, GBP, SGD, and JPY against USD to separate foreign-exchange translation swings from operational cloud margin drift.",
+        "toolDescription": "Queries the zero-key Frankfurter ECB FX API over a trailing 30-day window (start_date..end_date) for EUR, GBP, SGD, and JPY against USD to separate FX translation swings from cloud margin drift.",
         "method": "GET",
         "url": "={{ 'https://api.frankfurter.dev/v1/' + encodeURIComponent($fromAI('start_date', 'Start date in YYYY-MM-DD format from prompt', 'string')) + '..' + encodeURIComponent($fromAI('end_date', 'End date in YYYY-MM-DD format from prompt', 'string')) + '?base=USD&symbols=EUR,GBP,SGD,JPY' }}",
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000022",
-      "name": "Probe Trailing 30-Day FX Volatility",
+      "id": "c4040003-0001-4000-8000-000000000039",
+      "name": "Probe Trailing 30-Day ECB FX Volatility",
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.4,
       "position": [
-        440,
-        1420
+        500,
+        1520
       ]
     },
     {
@@ -575,35 +1080,35 @@
           "attributes": [
             {
               "name": "sox_audit_opinion",
-              "description": "SOX Section 404 internal control verdict code: UNQUALIFIED_CLEAN, QUALIFIED_VARIANCE_WATCH, or ADVERSE_ANOMALY_HOLD"
+              "description": "SOX Section 404 opinion code: UNQUALIFIED_CLEAN, QUALIFIED_VARIANCE_WATCH, or ADVERSE_ANOMALY_HOLD"
             },
             {
               "name": "cfo_board_headline",
-              "description": "One-sentence executive board headline summarizing consolidated USD EBITDA, Rule of 40, and variance posture"
+              "description": "One-sentence executive headline summarizing consolidated EBITDA, Rule of 40, Treasury hurdle spread, and variance posture"
             },
             {
               "name": "top_variance_driver",
-              "description": "Primary regional and operational or FX variance driver identified in the audit"
+              "description": "Primary regional, cloud compute, or FX variance driver identified in the audit"
             },
             {
-              "name": "historical_trend_finding",
-              "description": "Concise summary of prior period-close rows found in the Master SOX Audit Sheet, or 'Baseline initial close entry in register'"
+              "name": "prior_issue_trend",
+              "description": "Concise summary of prior SOX-404 GitHub issues found by the tool, or Baseline initial SOX-404 GitOps issue"
             },
             {
               "name": "fx_volatility_finding",
-              "description": "Concise summary of trailing 30-day EUR, GBP, SGD, and JPY FX volatility discovered by the FX tool"
+              "description": "Concise summary of trailing 30-day EUR, GBP, SGD, and JPY volatility from ECB data"
             }
           ]
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000023",
-      "name": "Extract Structured SOX Verdict & Drivers",
+      "id": "c4040003-0001-4000-8000-000000000040",
+      "name": "Extract Structured SOX Opinion & Drivers",
       "type": "@n8n/n8n-nodes-langchain.informationExtractor",
       "typeVersion": 1,
       "position": [
-        420,
-        1040
+        480,
+        1140
       ]
     },
     {
@@ -617,8 +1122,8 @@
           },
           "conditions": [
             {
-              "id": "cond-valid-audit-md",
-              "leftValue": "={{ String($('FinOps & SOX Audit Counsel AI Agent').first().json.output || '').trim().length }}",
+              "id": "cond-md-valid",
+              "leftValue": "={{ String($('FinOps & SOX 404 Audit AI Agent').first().json.output ?? '').trim().length }}",
               "rightValue": 350,
               "operator": {
                 "type": "number",
@@ -630,26 +1135,26 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000024",
+      "id": "c4040003-0001-4000-8000-000000000041",
       "name": "Validate Audit Packet Markdown",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        740,
-        1040
+        780,
+        1140
       ]
     },
     {
       "parameters": {
-        "errorMessage": "FinOps AI Agent returned truncated Markdown; halting before HFDCE Auto-Landscape DOCX compilation."
+        "errorMessage": "FinOps AI Agent returned empty or truncated Markdown; halting before HFDCE Auto-Landscape DOCX compilation."
       },
-      "id": "c3030003-0001-4000-8000-000000000025",
+      "id": "c4040003-0001-4000-8000-000000000042",
       "name": "Halt on Truncated Audit Packet",
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        740,
-        1380
+        780,
+        1520
       ]
     },
     {
@@ -660,18 +1165,18 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ markdown_payload: String($('FinOps & SOX Audit Counsel AI Agent').first().json.output || ''), template_preset: $('Consolidate FX Ledger & Run Benford Audit').first().json.template_preset || 'financial_executive_audit', delivery_mode: 'base64', metadata_tags: ['finops-sox-audit', 'section-404', $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id, $('Consolidate FX Ledger & Run Benford Audit').first().json.fx_fixing_date] }) }}",
+        "jsonBody": "={{ JSON.stringify({ markdown_payload: String($('FinOps & SOX 404 Audit AI Agent').first().json.output ?? ''), template_preset: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.template_preset || 'financial_executive_audit', delivery_mode: 'auto', visual_healing_mode: 'governed_placeholder', metadata_tags: ['finops-sox-audit', 'section-404', 'gitops', $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id, $('Score Benford Chi-Square & Assemble Visual Specs').first().json.fx_fixing_date] }) }}",
         "options": {
           "timeout": 60000
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000026",
+      "id": "c4040003-0001-4000-8000-000000000043",
       "name": "Compile Landscape Audit DOCX via HFDCE",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        970,
-        1040
+        1040,
+        1140
       ]
     },
     {
@@ -685,7 +1190,7 @@
           },
           "conditions": [
             {
-              "id": "cond-s3-presigned",
+              "id": "cond-s3-url",
               "leftValue": "={{ Boolean($json.presigned_url) }}",
               "rightValue": true,
               "operator": {
@@ -698,13 +1203,13 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000027",
+      "id": "c4040003-0001-4000-8000-000000000044",
       "name": "Route Scale S3 URL vs Inline Base64",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1180,
-        1040
+        1280,
+        1140
       ]
     },
     {
@@ -721,13 +1226,13 @@
           "timeout": 45000
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000028",
+      "id": "c4040003-0001-4000-8000-000000000045",
       "name": "Download Oversized S3 Audit DOCX",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1390,
-        940
+        1520,
+        1020
       ]
     },
     {
@@ -735,44 +1240,47 @@
         "operation": "toBinary",
         "sourceProperty": "compiled_docx_base64",
         "options": {
-          "fileName": "={{ 'Consolidated_FinOps_SOX_Audit_' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + '_' + $('Consolidate FX Ledger & Run Benford Audit').first().json.period_slug + '.docx' }}",
+          "fileName": "={{ $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '_Consolidated_FinOps_SOX_Audit.docx' }}",
           "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000029",
+      "id": "c4040003-0001-4000-8000-000000000046",
       "name": "Hydrate Base64 Audit DOCX Binary",
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        1390,
-        1140
+        1520,
+        1260
       ]
     },
     {
       "parameters": {
-        "inputDataFieldName": "data",
-        "name": "={{ $binary.data.fileName || ('Consolidated_FinOps_SOX_Audit_' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + '.docx') }}",
-        "driveId": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "create",
+        "owner": {
           "__rl": true,
-          "mode": "list",
-          "value": "My Drive",
-          "cachedResultName": "My Drive"
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
         },
-        "folderId": {
+        "repository": {
           "__rl": true,
-          "mode": "list",
-          "value": "root",
-          "cachedResultName": "/ (Root folder)"
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
         },
-        "options": {}
+        "filePath": "={{ 'vault/' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '_Consolidated_FinOps_SOX_Audit.docx' }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "commitMessage": "={{ 'audit(sox-404): archive ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + ' Landscape .docx packet' }}",
+        "additionalParameters": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000030",
-      "name": "Archive Audit DOCX in SOX Drive Vault",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
+      "id": "c4040003-0001-4000-8000-000000000047",
+      "name": "Commit Audit DOCX to GitHub SOX Vault",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
       "position": [
-        1610,
-        950
+        1820,
+        1040
       ]
     },
     {
@@ -781,13 +1289,13 @@
         "combineBy": "combineByPosition",
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000031",
-      "name": "Attach Vault Metadata to DOCX Binary",
+      "id": "c4040003-0001-4000-8000-000000000048",
+      "name": "Attach Git Vault Commit SHA to DOCX Binary",
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.1,
       "position": [
-        1680,
-        1170
+        2100,
+        1220
       ]
     },
     {
@@ -801,8 +1309,8 @@
           },
           "conditions": [
             {
-              "id": "cond-requires-cfo-hitl",
-              "leftValue": "={{ Boolean($('Consolidate FX Ledger & Run Benford Audit').first().json.requires_cfo_hitl) }}",
+              "id": "cond-cfo-hitl",
+              "leftValue": "={{ Boolean($('Score Benford Chi-Square & Assemble Visual Specs').first().json.material_variance_breached || $('Score Benford Chi-Square & Assemble Visual Specs').first().json.benford_anomaly) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -814,110 +1322,40 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000032",
+      "id": "c4040003-0001-4000-8000-000000000049",
       "name": "Requires CFO Section 404 HITL Sign-Off?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1980,
-        1170
+        2540,
+        1320
       ]
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "p-1",
-              "name": "close_id",
-              "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id }}",
-              "type": "string"
-            },
-            {
-              "id": "p-2",
-              "name": "sox_audit_opinion",
-              "value": "={{ ($('Extract Structured SOX Verdict & Drivers').first().json.output?.sox_audit_opinion ?? $('Extract Structured SOX Verdict & Drivers').first().json.sox_audit_opinion ?? 'QUALIFIED_VARIANCE_WATCH') }}",
-              "type": "string"
-            },
-            {
-              "id": "p-3",
-              "name": "top_variance_driver",
-              "value": "={{ ($('Extract Structured SOX Verdict & Drivers').first().json.output?.top_variance_driver ?? $('Extract Structured SOX Verdict & Drivers').first().json.top_variance_driver ?? $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary) }}",
-              "type": "string"
-            },
-            {
-              "id": "p-4",
-              "name": "sox_attestation_state",
-              "value": "PENDING_CFO_404_ATTESTATION",
-              "type": "string"
-            },
-            {
-              "id": "p-5",
-              "name": "cfo_decision_timestamp_utc",
-              "value": "AWAITING_CFO_HITL",
-              "type": "string"
-            },
-            {
-              "id": "p-6",
-              "name": "docx_vault_url",
-              "value": "={{ $('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || 'Archived in Google Drive' }}",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": false,
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000033",
-      "name": "Prepare Pending CFO Ledger Update",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        2200,
-        1010
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "sheet",
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id }}"
-        },
-        "sheetName": {
+        "authentication": "oAuth2",
+        "resource": "issue",
+        "operation": "createComment",
+        "owner": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.audit_register_tab_name }}"
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
         },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "close_id"
-          ],
-          "schema": [
-            {
-              "id": "close_id",
-              "displayName": "close_id",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            }
-          ]
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
         },
-        "options": {}
+        "issueNumber": "={{ Number($('Open SOX 404 Period-Close Issue in GitHub').first().json.number) }}",
+        "body": "={{ '### Status: `PENDING_CFO_404_ATTESTATION`\\n- **Close ID:** `' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '`\\n- **SOX Opinion:** `' + ($('Extract Structured SOX Opinion & Drivers').first().json.output?.sox_audit_opinion ?? $('Extract Structured SOX Opinion & Drivers').first().json.sox_audit_opinion ?? 'QUALIFIED_VARIANCE_WATCH') + '`\\n- **Flagged Entities:** ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.flagged_entities_summary + '\\n- **GitHub SOX Vault DOCX:** ' + ($('Commit Audit DOCX to GitHub SOX Vault').first().json.content?.html_url ?? 'Committed to vault') + '\\n- **Commit SHA:** `' + ($('Commit Audit DOCX to GitHub SOX Vault').first().json.commit?.sha ?? 'pending') + '`' }}"
       },
-      "id": "c3030003-0001-4000-8000-000000000034",
-      "name": "Update Master Ledger (Pending CFO 404)",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
+      "id": "c4040003-0001-4000-8000-000000000050",
+      "name": "Log Pending CFO 404 Comment on GitHub Issue",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
       "position": [
-        2410,
-        1010
+        2800,
+        1140
       ]
     },
     {
@@ -931,8 +1369,8 @@
           },
           "conditions": [
             {
-              "id": "cond-esc-webhook",
-              "leftValue": "={{ String($('Consolidate FX Ledger & Run Benford Audit').first().json.execution_source) }}",
+              "id": "cond-esc-wh",
+              "leftValue": "={{ String($('Score Benford Chi-Square & Assemble Visual Specs').first().json.execution_source) }}",
               "rightValue": "erp_webhook",
               "operator": {
                 "type": "string",
@@ -944,38 +1382,44 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000035",
-      "name": "Is Escalated Run From ERP Webhook?",
+      "id": "c4040003-0001-4000-8000-000000000051",
+      "name": "Is Escalated Run ERP Webhook?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2620,
-        1010
+        3060,
+        1140
       ]
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ status: 'pending_cfo_404_attestation', close_id: $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id, close_period: $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period, consolidated_ebitda_usd: $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd, flagged_entities: $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary, master_spreadsheet_id: $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id, docx_vault_url: $('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || 'Archived in Google Drive' }) }}",
+        "responseBody": "={{ JSON.stringify({ status: 'pending_cfo_404_attestation', close_id: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id, close_period: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period, consolidated_ebitda_usd: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.consolidated_ebitda_usd, flagged_entities: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.flagged_entities_summary, github_issue_url: $('Open SOX 404 Period-Close Issue in GitHub').first().json.html_url, github_vault_url: $('Commit Audit DOCX to GitHub SOX Vault').first().json.content?.html_url ?? '', commit_sha: $('Commit Audit DOCX to GitHub SOX Vault').first().json.commit?.sha ?? '' }) }}",
         "options": {
           "responseCode": 202
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000036",
+      "id": "c4040003-0001-4000-8000-000000000052",
       "name": "Return HTTP 202 Pending CFO Receipt",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        2820,
-        900
+        3300,
+        1020
       ]
     },
     {
       "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
         "operation": "sendAndWait",
-        "sendTo": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.cfo_audit_email }}",
-        "subject": "={{ '[ACTION REQUIRED: CFO SOX 404 Sign-Off] ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + ' — ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + ' (Flagged: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary + ')' }}",
-        "message": "={{ '<p>Hi Chief Financial Officer,</p><p>Period-close dossier <strong>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + '</strong> (<code>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + '</code>) breached the <strong>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.materiality_threshold_pct + '%</strong> regional materiality or Benford control gate and requires your interactive SOX Section 404 attestation:</p><ul><li><strong>Board Headline:</strong> ' + ($('Extract Structured SOX Verdict & Drivers').first().json.output?.cfo_board_headline ?? $('Extract Structured SOX Verdict & Drivers').first().json.cfo_board_headline ?? 'Material regional variance flagged for CFO review') + '</li><li><strong>Consolidated USD Revenue / Actual EBITDA:</strong> $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_revenue_usd + ' / $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd + ' (Budget: $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.budget_ebitda_usd + ', Margin: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.ebitda_margin_pct + '%)</li><li><strong>Rule of 40 &amp; Benford Screening:</strong> ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.rule_of_40_score + ' / ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.benford_status + '</li><li><strong>Flagged Regional Subsidiaries:</strong> ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary + '</li><li><strong>Top Variance Driver:</strong> ' + ($('Extract Structured SOX Verdict & Drivers').first().json.output?.top_variance_driver ?? $('Extract Structured SOX Verdict & Drivers').first().json.top_variance_driver ?? $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary) + '</li><li><strong>Historical Register Finding:</strong> ' + ($('Extract Structured SOX Verdict & Drivers').first().json.output?.historical_trend_finding ?? $('Extract Structured SOX Verdict & Drivers').first().json.historical_trend_finding ?? 'Baseline close entry') + '</li><li><strong>30-Day FX Volatility Finding:</strong> ' + ($('Extract Structured SOX Verdict & Drivers').first().json.output?.fx_volatility_finding ?? $('Extract Structured SOX Verdict & Drivers').first().json.fx_volatility_finding ?? 'FX translation evaluated') + '</li><li><strong>Compiled Auto-Landscape Audit DOCX (SOX Vault):</strong> <a href=\"' + ($('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || '#') + '\">Open Word (.docx) Audit Packet in Google Drive</a></li></ul><p>Select an attestation decision below to finalize or freeze the Master SOX Audit Register:</p>' }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.finops_slack_channel_id }}"
+        },
+        "message": "={{ '*[ACTION REQUIRED: CFO SOX Section 404 Sign-Off]*\\n' + '- Close ID: `' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '` (' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period + ')\\n' + '- Consolidated Revenue: $' + Number($('Score Benford Chi-Square & Assemble Visual Specs').first().json.consolidated_revenue_usd || 0).toLocaleString('en-US') + ' USD\\n' + '- Consolidated EBITDA: $' + Number($('Score Benford Chi-Square & Assemble Visual Specs').first().json.consolidated_ebitda_usd || 0).toLocaleString('en-US') + ' (' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.budget_variance_pct + '% vs. budget)\\n' + '- Benford Screening: `' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.benford_status + '`' + '\\n- SOX Docket Issue: ' + ($('Open SOX 404 Period-Close Issue in GitHub').first().json.html_url || 'Logged in GitHub Issues') + '\\n\\nReview the archived Auto-Landscape Word (.docx) packet in GitHub Vault and select a SOX 404 close action:' }}",
         "approvalOptions": {
           "values": {
             "approvalType": "double",
@@ -987,14 +1431,15 @@
           "appendAttribution": false
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000037",
-      "name": "Request CFO Section 404 Sign-Off (Gmail HITL)",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
+      "id": "c4040003-0001-4000-8000-000000000053",
+      "name": "Request CFO Section 404 Sign-Off (Slack HITL)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
       "position": [
-        3030,
-        1010
-      ]
+        3560,
+        1140
+      ],
+      "webhookId": "0d3e4ba6-b62f-4a26-b8bb-678e50a88bf5"
     },
     {
       "parameters": {
@@ -1007,7 +1452,7 @@
           },
           "conditions": [
             {
-              "id": "cond-cfo-approved",
+              "id": "cond-cfo-ok",
               "leftValue": "={{ Boolean($json.data?.approved ?? $json.approved) }}",
               "rightValue": true,
               "operator": {
@@ -1020,360 +1465,201 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000038",
+      "id": "c4040003-0001-4000-8000-000000000054",
       "name": "Did CFO Attest Section 404 Close?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3240,
-        1010
-      ]
-    },
-    {
-      "parameters": {
-        "operation": "download",
-        "fileId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Archive Audit DOCX in SOX Drive Vault').first().json.id }}"
-        },
-        "options": {
-          "binaryPropertyName": "data"
-        }
-      },
-      "id": "c3030003-0001-4000-8000-000000000039",
-      "name": "Download Attested Audit DOCX from Vault",
-      "type": "n8n-nodes-base.googleDrive",
-      "typeVersion": 3,
-      "position": [
-        3450,
-        900
-      ]
-    },
-    {
-      "parameters": {
-        "sendTo": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.cfo_audit_email }}",
-        "subject": "={{ '[CFO SOX 404 ATTESTED] ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + ' — ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + ' ($' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd + ' EBITDA)' }}",
-        "emailType": "html",
-        "message": "={{ '<p>Hi CFO &amp; Audit Committee,</p><p>Interactive SOX Section 404 attestation has been recorded for <strong>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + '</strong> (<code>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + '</code>). Attached is the final attested <strong>9-Column Auto-Landscape FinOps &amp; SOX Executive Audit (.docx)</strong>.</p><ul><li><strong>Final Attestation State:</strong> <code>CFO_404_ATTESTED_CLOSED</code></li><li><strong>SOX Opinion:</strong> ' + ($('Extract Structured SOX Verdict & Drivers').first().json.output?.sox_audit_opinion ?? $('Extract Structured SOX Verdict & Drivers').first().json.sox_audit_opinion ?? 'QUALIFIED_VARIANCE_WATCH') + '</li><li><strong>Consolidated EBITDA / Rule of 40:</strong> $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd + ' / ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.rule_of_40_score + '</li><li><strong>SOX Vault Link:</strong> <a href=\"' + ($('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || '#') + '\">View in Google Drive</a></li></ul>' }}",
-        "options": {
-          "appendAttribution": false,
-          "attachmentsUi": {
-            "attachmentsBinary": [
-              {
-                "property": "data"
-              }
-            ]
-          }
-        }
-      },
-      "id": "c3030003-0001-4000-8000-000000000040",
-      "name": "Dispatch CFO-Attested Audit Packet",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [
-        3650,
-        900
-      ]
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "a-1",
-              "name": "close_id",
-              "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id }}",
-              "type": "string"
-            },
-            {
-              "id": "a-2",
-              "name": "sox_attestation_state",
-              "value": "CFO_404_ATTESTED_CLOSED",
-              "type": "string"
-            },
-            {
-              "id": "a-3",
-              "name": "cfo_decision_timestamp_utc",
-              "value": "={{ $now.toISO() }}",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": false,
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000041",
-      "name": "Prepare CFO Attested Ledger Update",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        3850,
-        900
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "sheet",
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id }}"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.audit_register_tab_name }}"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "close_id"
-          ],
-          "schema": [
-            {
-              "id": "close_id",
-              "displayName": "close_id",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000042",
-      "name": "Update Master Ledger (CFO 404 Attested)",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        4050,
-        900
-      ]
-    },
-    {
-      "parameters": {
-        "sendTo": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.controller_alert_email }}",
-        "subject": "={{ '[SOX RESTATEMENT HOLD] ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + ' — Period Close Frozen by CFO (' + $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary + ')' }}",
-        "emailType": "html",
-        "message": "={{ '<p>Hi Regional Controllers &amp; FinOps Desk,</p><p>The Chief Financial Officer placed period-close <strong>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + '</strong> (<code>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + '</code>) on <strong>SOX Section 404 Restatement Hold</strong>.</p><ul><li><strong>Master Ledger State:</strong> <code>RESTATEMENT_HOLD_FLAGGED</code></li><li><strong>Flagged Subsidiaries:</strong> ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary + '</li><li><strong>Primary Variance Driver:</strong> ' + ($('Extract Structured SOX Verdict & Drivers').first().json.output?.top_variance_driver ?? $('Extract Structured SOX Verdict & Drivers').first().json.top_variance_driver ?? $('Consolidate FX Ledger & Run Benford Audit').first().json.flagged_entities_summary) + '</li><li><strong>Draft Audit Packet in SOX Vault:</strong> <a href=\"' + ($('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || '#') + '\">Inspect Word (.docx) Dossier</a></li></ul><p>Reconcile subsidiary cloud compute accruals and FX sub-ledgers before re-triggering period close.</p>' }}",
-        "options": {
-          "appendAttribution": false
-        }
-      },
-      "id": "c3030003-0001-4000-8000-000000000043",
-      "name": "Send SOX Restatement Hold & Controller Alert",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [
-        3450,
+        3840,
         1140
       ]
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "h-1",
-              "name": "close_id",
-              "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id }}",
-              "type": "string"
-            },
-            {
-              "id": "h-2",
-              "name": "sox_attestation_state",
-              "value": "RESTATEMENT_HOLD_FLAGGED",
-              "type": "string"
-            },
-            {
-              "id": "h-3",
-              "name": "cfo_decision_timestamp_utc",
-              "value": "={{ $now.toISO() }}",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": false,
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000044",
-      "name": "Prepare Restatement Hold Ledger Update",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        3650,
-        1140
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "sheet",
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id }}"
-        },
-        "sheetName": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "get",
+        "owner": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.audit_register_tab_name }}"
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
         },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "close_id"
-          ],
-          "schema": [
-            {
-              "id": "close_id",
-              "displayName": "close_id",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            }
-          ]
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
         },
-        "options": {}
+        "filePath": "={{ 'vault/' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '_Consolidated_FinOps_SOX_Audit.docx' }}",
+        "asBinaryProperty": true,
+        "binaryPropertyName": "data",
+        "additionalParameters": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000045",
-      "name": "Update Master Ledger (Restatement Hold)",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
+      "id": "c4040003-0001-4000-8000-000000000055",
+      "name": "Fetch Attested DOCX Binary from GitHub Vault",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
       "position": [
-        3850,
-        1140
+        4120,
+        1020
       ]
     },
     {
       "parameters": {
-        "sendTo": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.cfo_audit_email }}",
-        "subject": "={{ '[SOX Auto-Attested Close] ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + ' — ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + ' ($' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd + ' EBITDA)' }}",
-        "emailType": "html",
-        "message": "={{ '<p>Hi CFO &amp; Audit Committee,</p><p>All regional subsidiaries closed within the <strong>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.materiality_threshold_pct + '%</strong> materiality threshold with conforming Benford leading-digit distributions. Attached is the auto-attested <strong>9-Column Auto-Landscape FinOps &amp; SOX Executive Audit (.docx)</strong> for <strong>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period + '</strong> (<code>' + $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id + '</code>).</p><ul><li><strong>Final Attestation State:</strong> <code>SOX_CLEAN_AUTO_ATTESTED</code></li><li><strong>Consolidated Revenue / EBITDA:</strong> $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_revenue_usd + ' / $' + $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd + ' (Rule of 40: ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.rule_of_40_score + ')</li><li><strong>Benford Screening:</strong> ' + $('Consolidate FX Ledger & Run Benford Audit').first().json.benford_status + '</li><li><strong>SOX Vault Link:</strong> <a href=\"' + ($('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || '#') + '\">View in Google Drive</a></li></ul>' }}",
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "upload",
+        "binaryData": true,
+        "binaryPropertyName": "data",
         "options": {
-          "appendAttribution": false,
-          "attachmentsUi": {
-            "attachmentsBinary": [
-              {
-                "property": "data"
-              }
-            ]
-          }
+          "channelId": "={{ $('Configure FinOps & GitOps Policy').first().json.finops_slack_channel_id }}",
+          "fileName": "={{ $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '_Consolidated_FinOps_SOX_Audit.docx' }}",
+          "initialComment": "={{ '*[' + 'CFO_404_ATTESTED_CLOSED' + ']* Consolidated FinOps & SOX 404 Landscape Word (.docx) Audit Packet for `' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '` (' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period + ').' }}"
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000046",
-      "name": "Dispatch Auto-Attested SOX Audit Packet",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
+      "id": "c4040003-0001-4000-8000-000000000056",
+      "name": "Upload CFO-Attested Audit DOCX to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
       "position": [
-        2200,
-        1440
+        4400,
+        1020
       ]
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "c-1",
-              "name": "close_id",
-              "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id }}",
-              "type": "string"
-            },
-            {
-              "id": "c-2",
-              "name": "sox_audit_opinion",
-              "value": "={{ ($('Extract Structured SOX Verdict & Drivers').first().json.output?.sox_audit_opinion ?? $('Extract Structured SOX Verdict & Drivers').first().json.sox_audit_opinion ?? 'UNQUALIFIED_CLEAN') }}",
-              "type": "string"
-            },
-            {
-              "id": "c-3",
-              "name": "top_variance_driver",
-              "value": "={{ ($('Extract Structured SOX Verdict & Drivers').first().json.output?.top_variance_driver ?? $('Extract Structured SOX Verdict & Drivers').first().json.top_variance_driver ?? 'All regional entities within materiality threshold') }}",
-              "type": "string"
-            },
-            {
-              "id": "c-4",
-              "name": "sox_attestation_state",
-              "value": "SOX_CLEAN_AUTO_ATTESTED",
-              "type": "string"
-            },
-            {
-              "id": "c-5",
-              "name": "cfo_decision_timestamp_utc",
-              "value": "={{ $now.toISO() }}",
-              "type": "string"
-            },
-            {
-              "id": "c-6",
-              "name": "docx_vault_url",
-              "value": "={{ $('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || 'Archived in Google Drive' }}",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": false,
-        "options": {}
-      },
-      "id": "c3030003-0001-4000-8000-000000000047",
-      "name": "Prepare Auto-Attested Ledger Update",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        2420,
-        1440
-      ]
-    },
-    {
-      "parameters": {
-        "resource": "sheet",
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id }}"
-        },
-        "sheetName": {
+        "authentication": "oAuth2",
+        "resource": "issue",
+        "operation": "edit",
+        "owner": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Consolidate FX Ledger & Run Benford Audit').first().json.audit_register_tab_name }}"
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
         },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "close_id"
-          ],
-          "schema": [
-            {
-              "id": "close_id",
-              "displayName": "close_id",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
-            }
-          ]
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
         },
-        "options": {}
+        "issueNumber": "={{ Number($('Open SOX 404 Period-Close Issue in GitHub').first().json.number) }}",
+        "editFields": {
+          "state": "closed",
+          "title": "={{ '[CFO_404_ATTESTED_CLOSED] ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + ' — ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period }}"
+        }
       },
-      "id": "c3030003-0001-4000-8000-000000000048",
-      "name": "Update Master Ledger (Auto-Attested Close)",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
+      "id": "c4040003-0001-4000-8000-000000000057",
+      "name": "Close GitHub SOX Issue (CFO 404 Attested)",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
       "position": [
-        2640,
-        1440
+        4680,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.finops_slack_channel_id }}"
+        },
+        "text": "={{ '*[SOX 404 RESTATEMENT HOLD FLAGGED]*\\nClose `' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '` (' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period + ') was placed on hold by CFO review. ' + 'GitHub SOX Issue remains open under [RESTATEMENT_HOLD_FLAGGED] for controller remediation.' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000058",
+      "name": "Post SOX Restatement Hold Alert to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        4120,
+        1280
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "issue",
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
+        },
+        "issueNumber": "={{ Number($('Open SOX 404 Period-Close Issue in GitHub').first().json.number) }}",
+        "editFields": {
+          "state": "open",
+          "title": "={{ '[RESTATEMENT_HOLD_FLAGGED] ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + ' — ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period }}"
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000059",
+      "name": "Flag GitHub SOX Issue (Restatement Hold)",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [
+        4420,
+        1280
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "upload",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "options": {
+          "channelId": "={{ $('Configure FinOps & GitOps Policy').first().json.finops_slack_channel_id }}",
+          "fileName": "={{ $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '_Consolidated_FinOps_SOX_Audit.docx' }}",
+          "initialComment": "={{ '*[' + 'SOX_CLEAN_AUTO_ATTESTED' + ']* Consolidated FinOps & SOX 404 Landscape Word (.docx) Audit Packet for `' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + '` (' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period + ').' }}"
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000060",
+      "name": "Upload Auto-Attested Audit DOCX to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2860,
+        1580
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "issue",
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_owner }}"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Configure FinOps & GitOps Policy').first().json.github_repo }}"
+        },
+        "issueNumber": "={{ Number($('Open SOX 404 Period-Close Issue in GitHub').first().json.number) }}",
+        "editFields": {
+          "state": "closed",
+          "title": "={{ '[SOX_CLEAN_AUTO_ATTESTED] ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id + ' — ' + $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period }}"
+        }
+      },
+      "id": "c4040003-0001-4000-8000-000000000061",
+      "name": "Close GitHub SOX Issue (Clean Auto-Attested)",
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1,
+      "position": [
+        3180,
+        1580
       ]
     },
     {
@@ -1387,8 +1673,8 @@
           },
           "conditions": [
             {
-              "id": "cond-clean-webhook",
-              "leftValue": "={{ String($('Consolidate FX Ledger & Run Benford Audit').first().json.execution_source) }}",
+              "id": "cond-clean-wh",
+              "leftValue": "={{ String($('Score Benford Chi-Square & Assemble Visual Specs').first().json.execution_source) }}",
               "rightValue": "erp_webhook",
               "operator": {
                 "type": "string",
@@ -1400,30 +1686,30 @@
         },
         "options": {}
       },
-      "id": "c3030003-0001-4000-8000-000000000049",
-      "name": "Is Clean Run From ERP Webhook?",
+      "id": "c4040003-0001-4000-8000-000000000062",
+      "name": "Is Clean Run ERP Webhook?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2860,
-        1440
+        3500,
+        1580
       ]
     },
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ status: 'sox_clean_auto_attested', close_id: $('Consolidate FX Ledger & Run Benford Audit').first().json.close_id, close_period: $('Consolidate FX Ledger & Run Benford Audit').first().json.close_period, consolidated_ebitda_usd: $('Consolidate FX Ledger & Run Benford Audit').first().json.consolidated_ebitda_usd, rule_of_40_score: $('Consolidate FX Ledger & Run Benford Audit').first().json.rule_of_40_score, master_spreadsheet_id: $('Resolve Active Spreadsheet ID').first().json.active_spreadsheet_id, docx_vault_url: $('Archive Audit DOCX in SOX Drive Vault').first().json.webViewLink || 'Archived in Google Drive' }) }}",
+        "responseBody": "={{ JSON.stringify({ status: 'sox_clean_auto_attested', close_id: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_id, close_period: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.close_period, consolidated_ebitda_usd: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.consolidated_ebitda_usd, rule_of_40_score: $('Score Benford Chi-Square & Assemble Visual Specs').first().json.rule_of_40_score, github_issue_url: $('Open SOX 404 Period-Close Issue in GitHub').first().json.html_url, github_vault_url: $('Commit Audit DOCX to GitHub SOX Vault').first().json.content?.html_url ?? '', commit_sha: $('Commit Audit DOCX to GitHub SOX Vault').first().json.commit?.sha ?? '' }) }}",
         "options": {
           "responseCode": 200
         }
       },
-      "id": "c3030003-0001-4000-8000-000000000050",
+      "id": "c4040003-0001-4000-8000-000000000063",
       "name": "Return HTTP 200 Clean Close Receipt",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        3080,
-        1440
+        3820,
+        1580
       ]
     }
   ],
@@ -1432,18 +1718,18 @@
       "main": [
         [
           {
-            "node": "Load Sample 6-Region Sub-Ledger",
+            "node": "Configure FinOps & GitOps Policy",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Load Sample 6-Region Sub-Ledger": {
+    "Interactive FinOps Close Form": {
       "main": [
         [
           {
-            "node": "Configure FinOps Audit Policy",
+            "node": "Configure FinOps & GitOps Policy",
             "type": "main",
             "index": 0
           }
@@ -1454,171 +1740,311 @@
       "main": [
         [
           {
-            "node": "Normalize ERP Webhook Payload",
+            "node": "Configure FinOps & GitOps Policy",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Normalize ERP Webhook Payload": {
+    "Configure FinOps & GitOps Policy": {
       "main": [
         [
           {
-            "node": "Configure FinOps Audit Policy",
+            "node": "Fetch Live ECB Central-Bank FX Rates",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Configure FinOps Audit Policy": {
+    "Fetch Live ECB Central-Bank FX Rates": {
       "main": [
         [
           {
-            "node": "Fetch Live Central Bank FX Rates",
+            "node": "Fetch US Treasury Sovereign Rate Benchmark",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch Live Central Bank FX Rates": {
+    "Fetch US Treasury Sovereign Rate Benchmark": {
       "main": [
         [
           {
-            "node": "Consolidate FX Ledger & Run Benford Audit",
+            "node": "Get Subsidiary Trial-Balance CSV from GitHub",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Consolidate FX Ledger & Run Benford Audit": {
+    "Get Subsidiary Trial-Balance CSV from GitHub": {
       "main": [
         [
           {
-            "node": "Check Trial-Balance & FX Schema Integrity",
+            "node": "Does Trial-Balance CSV Exist in GitHub?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Check Trial-Balance & FX Schema Integrity": {
+    "Does Trial-Balance CSV Exist in GitHub?": {
       "main": [
         [
           {
-            "node": "Find Master Audit Ledger in Drive",
+            "node": "Parse 6-Region Subsidiary CSV",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Check If Invalid Run Is Webhook",
+            "node": "Stage Seed CSV for GitHub Commit",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Check If Invalid Run Is Webhook": {
+    "Stage Seed CSV for GitHub Commit": {
       "main": [
         [
           {
-            "node": "Return HTTP 422 Ledger Error",
+            "node": "Build Seed Trial-Balance CSV Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Seed Trial-Balance CSV Binary": {
+      "main": [
+        [
+          {
+            "node": "Commit Seed CSV to GitHub Repo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Seed CSV to GitHub Repo": {
+      "main": [
+        [
+          {
+            "node": "Stage Seed CSV for Parsing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage Seed CSV for Parsing": {
+      "main": [
+        [
+          {
+            "node": "Re-Emit Seed CSV Binary for Parsing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Re-Emit Seed CSV Binary for Parsing": {
+      "main": [
+        [
+          {
+            "node": "Parse 6-Region Subsidiary CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse 6-Region Subsidiary CSV": {
+      "main": [
+        [
+          {
+            "node": "Translate 6 Subsidiaries to USD & Margins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translate 6 Subsidiaries to USD & Margins": {
+      "main": [
+        [
+          {
+            "node": "Classify Subsidiary Variance Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Subsidiary Variance Tier": {
+      "main": [
+        [
+          {
+            "node": "Stamp Material Breach Flag",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Halt on Ledger or FX Mismatch",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Find Master Audit Ledger in Drive": {
-      "main": [
-        [
-          {
-            "node": "Resolve Existing Master Ledger",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Resolve Existing Master Ledger": {
-      "main": [
-        [
-          {
-            "node": "Check If Master Ledger Exists",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Check If Master Ledger Exists": {
-      "main": [
-        [
-          {
-            "node": "Resolve Active Spreadsheet ID",
+            "node": "Stamp Watchlist Flag",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Create Master Audit Ledger",
+            "node": "Stamp Clean Tolerance Flag",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Create Master Audit Ledger": {
+    "Stamp Material Breach Flag": {
       "main": [
         [
           {
-            "node": "Resolve Active Spreadsheet ID",
+            "node": "Recombine Classified Subsidiaries",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Resolve Active Spreadsheet ID": {
+    "Stamp Watchlist Flag": {
       "main": [
         [
           {
-            "node": "Format Initial Audit Ledger Row",
+            "node": "Recombine Classified Subsidiaries",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Stamp Clean Tolerance Flag": {
+      "main": [
+        [
+          {
+            "node": "Recombine Classified Subsidiaries",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Recombine Classified Subsidiaries": {
+      "main": [
+        [
+          {
+            "node": "Roll Up Consolidated GAAP Totals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Classified Subsidiaries",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Format Initial Audit Ledger Row": {
+    "Roll Up Consolidated GAAP Totals": {
       "main": [
         [
           {
-            "node": "Log Initial Close in Master Ledger",
+            "node": "Combine Consolidated Rollup & Entities",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Log Initial Close in Master Ledger": {
+    "Aggregate Classified Subsidiaries": {
       "main": [
         [
           {
-            "node": "FinOps & SOX Audit Counsel AI Agent",
+            "node": "Combine Consolidated Rollup & Entities",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine Consolidated Rollup & Entities": {
+      "main": [
+        [
+          {
+            "node": "Score Benford Chi-Square & Assemble Visual Specs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Benford Chi-Square & Assemble Visual Specs": {
+      "main": [
+        [
+          {
+            "node": "Check Trial-Balance & Currency Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Trial-Balance & Currency Guard": {
+      "main": [
+        [
+          {
+            "node": "Open SOX 404 Period-Close Issue in GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is Invalid Run Webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Invalid Run Webhook?": {
+      "main": [
+        [
+          {
+            "node": "Return HTTP 422 Guard Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Halt on Reporting Currency Mismatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open SOX 404 Period-Close Issue in GitHub": {
+      "main": [
+        [
+          {
+            "node": "FinOps & SOX 404 Audit AI Agent",
             "type": "main",
             "index": 0
           }
@@ -1629,52 +2055,52 @@
       "ai_languageModel": [
         [
           {
-            "node": "FinOps & SOX Audit Counsel AI Agent",
+            "node": "FinOps & SOX 404 Audit AI Agent",
             "type": "ai_languageModel",
             "index": 0
           },
           {
-            "node": "Extract Structured SOX Verdict & Drivers",
+            "node": "Extract Structured SOX Opinion & Drivers",
             "type": "ai_languageModel",
             "index": 0
           }
         ]
       ]
     },
-    "Lookup Historical Period-Close Ledger": {
+    "Lookup Prior SOX Audit Issues in GitHub": {
       "ai_tool": [
         [
           {
-            "node": "FinOps & SOX Audit Counsel AI Agent",
+            "node": "FinOps & SOX 404 Audit AI Agent",
             "type": "ai_tool",
             "index": 0
           }
         ]
       ]
     },
-    "Probe Trailing 30-Day FX Volatility": {
+    "Probe Trailing 30-Day ECB FX Volatility": {
       "ai_tool": [
         [
           {
-            "node": "FinOps & SOX Audit Counsel AI Agent",
+            "node": "FinOps & SOX 404 Audit AI Agent",
             "type": "ai_tool",
             "index": 0
           }
         ]
       ]
     },
-    "FinOps & SOX Audit Counsel AI Agent": {
+    "FinOps & SOX 404 Audit AI Agent": {
       "main": [
         [
           {
-            "node": "Extract Structured SOX Verdict & Drivers",
+            "node": "Extract Structured SOX Opinion & Drivers",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Extract Structured SOX Verdict & Drivers": {
+    "Extract Structured SOX Opinion & Drivers": {
       "main": [
         [
           {
@@ -1736,12 +2162,12 @@
       "main": [
         [
           {
-            "node": "Archive Audit DOCX in SOX Drive Vault",
+            "node": "Commit Audit DOCX to GitHub SOX Vault",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Attach Vault Metadata to DOCX Binary",
+            "node": "Attach Git Vault Commit SHA to DOCX Binary",
             "type": "main",
             "index": 1
           }
@@ -1752,30 +2178,30 @@
       "main": [
         [
           {
-            "node": "Archive Audit DOCX in SOX Drive Vault",
+            "node": "Commit Audit DOCX to GitHub SOX Vault",
             "type": "main",
             "index": 0
           },
           {
-            "node": "Attach Vault Metadata to DOCX Binary",
+            "node": "Attach Git Vault Commit SHA to DOCX Binary",
             "type": "main",
             "index": 1
           }
         ]
       ]
     },
-    "Archive Audit DOCX in SOX Drive Vault": {
+    "Commit Audit DOCX to GitHub SOX Vault": {
       "main": [
         [
           {
-            "node": "Attach Vault Metadata to DOCX Binary",
+            "node": "Attach Git Vault Commit SHA to DOCX Binary",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Attach Vault Metadata to DOCX Binary": {
+    "Attach Git Vault Commit SHA to DOCX Binary": {
       "main": [
         [
           {
@@ -1790,43 +2216,32 @@
       "main": [
         [
           {
-            "node": "Prepare Pending CFO Ledger Update",
+            "node": "Log Pending CFO 404 Comment on GitHub Issue",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Dispatch Auto-Attested SOX Audit Packet",
+            "node": "Upload Auto-Attested Audit DOCX to Slack",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Prepare Pending CFO Ledger Update": {
+    "Log Pending CFO 404 Comment on GitHub Issue": {
       "main": [
         [
           {
-            "node": "Update Master Ledger (Pending CFO 404)",
+            "node": "Is Escalated Run ERP Webhook?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Update Master Ledger (Pending CFO 404)": {
-      "main": [
-        [
-          {
-            "node": "Is Escalated Run From ERP Webhook?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Is Escalated Run From ERP Webhook?": {
+    "Is Escalated Run ERP Webhook?": {
       "main": [
         [
           {
@@ -1837,7 +2252,7 @@
         ],
         [
           {
-            "node": "Request CFO Section 404 Sign-Off (Gmail HITL)",
+            "node": "Request CFO Section 404 Sign-Off (Slack HITL)",
             "type": "main",
             "index": 0
           }
@@ -1848,14 +2263,14 @@
       "main": [
         [
           {
-            "node": "Request CFO Section 404 Sign-Off (Gmail HITL)",
+            "node": "Request CFO Section 404 Sign-Off (Slack HITL)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Request CFO Section 404 Sign-Off (Gmail HITL)": {
+    "Request CFO Section 404 Sign-Off (Slack HITL)": {
       "main": [
         [
           {
@@ -1870,109 +2285,76 @@
       "main": [
         [
           {
-            "node": "Download Attested Audit DOCX from Vault",
+            "node": "Fetch Attested DOCX Binary from GitHub Vault",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Send SOX Restatement Hold & Controller Alert",
+            "node": "Post SOX Restatement Hold Alert to Slack",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Download Attested Audit DOCX from Vault": {
+    "Fetch Attested DOCX Binary from GitHub Vault": {
       "main": [
         [
           {
-            "node": "Dispatch CFO-Attested Audit Packet",
+            "node": "Upload CFO-Attested Audit DOCX to Slack",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Dispatch CFO-Attested Audit Packet": {
+    "Upload CFO-Attested Audit DOCX to Slack": {
       "main": [
         [
           {
-            "node": "Prepare CFO Attested Ledger Update",
+            "node": "Close GitHub SOX Issue (CFO 404 Attested)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Prepare CFO Attested Ledger Update": {
+    "Post SOX Restatement Hold Alert to Slack": {
       "main": [
         [
           {
-            "node": "Update Master Ledger (CFO 404 Attested)",
+            "node": "Flag GitHub SOX Issue (Restatement Hold)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Send SOX Restatement Hold & Controller Alert": {
+    "Upload Auto-Attested Audit DOCX to Slack": {
       "main": [
         [
           {
-            "node": "Prepare Restatement Hold Ledger Update",
+            "node": "Close GitHub SOX Issue (Clean Auto-Attested)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Prepare Restatement Hold Ledger Update": {
+    "Close GitHub SOX Issue (Clean Auto-Attested)": {
       "main": [
         [
           {
-            "node": "Update Master Ledger (Restatement Hold)",
+            "node": "Is Clean Run ERP Webhook?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Dispatch Auto-Attested SOX Audit Packet": {
-      "main": [
-        [
-          {
-            "node": "Prepare Auto-Attested Ledger Update",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Prepare Auto-Attested Ledger Update": {
-      "main": [
-        [
-          {
-            "node": "Update Master Ledger (Auto-Attested Close)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Update Master Ledger (Auto-Attested Close)": {
-      "main": [
-        [
-          {
-            "node": "Is Clean Run From ERP Webhook?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Is Clean Run From ERP Webhook?": {
+    "Is Clean Run ERP Webhook?": {
       "main": [
         [
           {
@@ -1980,8 +2362,7 @@
             "type": "main",
             "index": 0
           }
-        ],
-        []
+        ]
       ]
     }
   },
